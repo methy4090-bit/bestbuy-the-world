@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BestBuy The World - Amazon Affiliate Store</title>
-  <meta name="description" content="BestBuy The World - Discover the best products from Amazon across Fashion, Electronics, Beauty, Computers, and Accessories." />
+  <meta name="description" content="BestBuy The World - Discover the best products from Amazon across Fashion, Shoes, Beauty, Electronics, Computers, and Accessories." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,6 @@
       flex-direction: column;
     }
 
-    /* Header & Navbar */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -146,11 +145,10 @@
       border-radius: 999px;
     }
 
-    /* Hero Section */
     .hero {
       background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 60%, #f0fdf4 100%);
       border-bottom: 1px solid #a7f3d0;
-      padding: 3.25rem 1.5rem;
+      padding: 3rem 1.5rem;
       text-align: center;
     }
 
@@ -206,7 +204,6 @@
       transform: translateY(-1px);
     }
 
-    /* Main Container */
     main {
       max-width: 1280px;
       width: 100%;
@@ -215,7 +212,6 @@
       flex: 1;
     }
 
-    /* Search & Categories */
     .controls-box {
       background: var(--card);
       padding: 1.25rem;
@@ -267,7 +263,6 @@
       color: white;
     }
 
-    /* Featured Slider */
     .section-header {
       display: flex;
       align-items: center;
@@ -333,7 +328,6 @@
       margin-bottom: 0.75rem;
     }
 
-    /* Product Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -446,7 +440,6 @@
       background: #d1fae5;
     }
 
-    /* Info Pages */
     .info-page {
       display: none;
       background: var(--card);
@@ -456,10 +449,6 @@
       box-shadow: var(--shadow);
       max-width: 820px;
       margin: 0 auto;
-    }
-
-    .info-page.active {
-      display: block;
     }
 
     .info-page h2 {
@@ -493,7 +482,6 @@
       font-size: 0.95rem;
     }
 
-    /* Cart Drawer */
     .cart-overlay {
       display: none;
       position: fixed;
@@ -595,7 +583,6 @@
       color: var(--text-muted);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 1.5rem;
@@ -616,7 +603,6 @@
       opacity: 1;
     }
 
-    /* Footer */
     footer {
       background: #0f172a;
       color: #cbd5e1;
@@ -700,7 +686,6 @@
   </section>
 
   <main>
-    <!-- Home Store View -->
     <div id="page-home">
       <div class="controls-box" id="productsSection">
         <input type="text" class="search-bar" id="searchInput" oninput="renderProducts()" placeholder="Search products (e.g. Shoes, Jacket, AirPods, Case, Charger, Laptop)..." />
@@ -728,5 +713,267 @@
       <div class="products-grid" id="productsGrid"></div>
     </div>
 
-    <!-- About Page -->
-    <div class="info-page
+    <div class="info-page" id="page-about">
+      <h2 data-i18n="aboutTitle">About BestBuy The World</h2>
+      <p data-i18n="aboutP1">BestBuy The World is an Amazon Affiliate store organizing curated products by category for easy browsing.</p>
+      <ul>
+        <li data-i18n="aboutLi1">Men's Shoes, Women's Shoes, Men's & Women's Clothing, Sportswear, Kids' & Baby Items</li>
+        <li data-i18n="aboutLi2">Beauty & Cosmetics</li>
+        <li data-i18n="aboutLi3">Electronics, Phone Cases, Headphones, Screen Protectors & Chargers</li>
+        <li data-i18n="aboutLi4">Desktop Computers & Laptops</li>
+      </ul>
+    </div>
+
+    <div class="info-page" id="page-contact">
+      <h2 data-i18n="contactTitle">Contact Us</h2>
+      <p data-i18n="contactDesc">Have questions or want to collaborate? Send us a message.</p>
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit" class="hero-cta" data-i18n="sendMsg">Send Message</button>
+      </form>
+    </div>
+
+    <div class="info-page" id="page-privacy">
+      <h2 data-i18n="privacyTitle">Privacy Policy</h2>
+      <p data-i18n="privacyP1">We respect your privacy. Purchases and payments are handled directly by Amazon when you click through.</p>
+      <p data-i18n="privacyP2">As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this) toggleCart()">
+    <div class="cart-drawer">
+      <div>
+        <div class="cart-header">
+          <h3 data-i18n="yourCart">Your Cart</h3>
+          <button class="nav-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span data-i18n="total">Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <p class="cart-note" data-i18n="cartNote">Payment and shipping are handled directly by Amazon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="footer-brand">BestBuy <span>The World</span></div>
+    <div class="footer-links">
+      <button onclick="showPage('home')" data-i18n="navHome">Home</button>
+      <button onclick="showPage('about')" data-i18n="navAbout">About</button>
+      <button onclick="showPage('contact')" data-i18n="navContact">Contact</button>
+      <button onclick="showPage('privacy')" data-i18n="navPrivacy">Privacy</button>
+    </div>
+    <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  </footer>
+
+  <script>
+    const AFFILIATE_TAG = "bestbuythewor-20";
+    const products = [];
+    let nextId = 1;
+
+    function add(cat, title, price, image, asin, rating = 4.7, reviews = 850) {
+      products.push({
+        id: nextId++,
+        cat,
+        title,
+        price,
+        rating,
+        reviews,
+        image,
+        amazonUrl: `https://www.amazon.com/dp/${asin}?tag=${AFFILIATE_TAG}`
+      });
+    }
+
+    // ផលិតផលរៀបចំតាម category ទីតាំងរៀងៗខ្លួន
+    const catalogByCategory = {
+      mens_shoes: [
+        ["Men's Shoes (71fmhx7zG6L)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fmhx7zG6L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Men's Shoes (71WcpFEDoiL)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WcpFEDoiL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      womens_shoes: [
+        ["Women's Shoes (61IqXvu0fxL)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61IqXvu0fxL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      mens: [
+        ["LOROME Winter Beanie Hat Scarf Gloves, Warm Fleece Knit Winter Hats Touch Screen Gloves Neck Scarf Set", 25.99, "https://m.media-amazon.com/images/I/51+wDW-jK-L.jpg", "B0CC2JKVVF"],
+        ["Men's Casual Fashion Outfit #2", 29.99, "https://m.media-amazon.com/images/I/816MjmH6DtL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Men's Casual Jacket / Outfit #1", 34.99, "https://m.media-amazon.com/images/I/91mW4zddp+L._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Men's Style Item (81UgvCrI7yL)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81UgvCrI7yL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Men's Featured Product #1 (612GIILWb1L)", 29.99, "https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/612GIILWb1L._AC_UL232_SR232,232_.jpg", "B0CC2JKVVF"],
+        ["Men's Featured Product #2 (81041YMN2HL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81041YMN2HL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      womens: [
+        ["Women's Style Item (51mz0APHduL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51mz0APHduL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Women's Featured Product #1 (81zCzavhSUL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zCzavhSUL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Women's Featured Product #2 (61LiHcg1bGL)", 27.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61LiHcg1bGL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      sportswear: [
+        ["Athletic Sportswear Set #1", 27.99, "https://m.media-amazon.com/images/I/81s44F18aTL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Sportswear Item (81nNVvgTnPL)", 27.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nNVvgTnPL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Sportswear Featured Product #1 (71--FERQ2bL)", 26.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71--FERQ2bL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Sportswear Featured Product #2 (51tMtPTiX1L)", 28.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51tMtPTiX1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      kids: [
+        ["Kids Comfortable Clothing Set #1", 22.50, "https://m.media-amazon.com/images/I/711Nt2d9XCL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Kids Clothing Featured Product #1 (81gl3N0xAbL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81gl3N0xAbL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Kids Clothing Featured Product #2 (61cyiNYcSfL)", 23.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61cyiNYcSfL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      baby: [
+        ["Baby Essentials & Care Set", 24.99, "https://placehold.co/300x300/ecfdf5/047857?text=Baby+Items", "B0CC2JKVVF"],
+        ["Baby & Toddler Product #1 (61GVPNdv1SL)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61GVPNdv1SL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Baby & Toddler Product #2 (618T7LEJpqL)", 18.99, "https://images-na.ssl-images-amazon.com/images/I/618T7LEJpqL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF"]
+      ],
+      beauty: [
+        ["e.l.f. SKIN Holy Hydration! Hydrated Ever After Skincare Mini Kit", 20.00, "https://m.media-amazon.com/images/I/71QKQ9mwV7L._AC_SL1500_.jpg", "B08T7DSZYD"],
+        ["Beauty & Cosmetics Product #1 (71bw0qx30KL)", 19.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71bw0qx30KL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Beauty & Cosmetics Product #2 (61DqoweoS3L)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DqoweoS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      electronics: [
+        ["Electronic Item (71fA9aoResL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fA9aoResL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Electronics Product #1 (61xz12nP5EL)", 39.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xz12nP5EL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Electronics Product #2 (71shnQFmS3L)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71shnQFmS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      cases: [
+        ["Phone Case Item (71h8asat+uL)", 15.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71h8asat+uL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Phone Case Product #1 (61DhqqfY-ML)", 14.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DhqqfY-ML._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Phone Case Product #2 (71U0HiF5X+L)", 16.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71U0HiF5X+L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      earbuds: [
+        ["Apple AirPods Pro (2nd Generation)", 199.00, "https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SL1500_.jpg", "B0D1XD1ZV3"],
+        ["Headphones / Earbuds Product #1 (619PCHntAJL)", 32.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/619PCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Headphones / Earbuds Product #2 (71rDU7bLN1L)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71rDU7bLN1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      screen: [
+        ["Tempered Glass Screen Protector 3-Pack (All Models)", 9.99, "https://placehold.co/300x300/ecfdf5/047857?text=Screen+Protector", "B0CC2JKVVF"],
+        ["Screen Protector Product #1 (61ODCHntAJL)", 10.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ODCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Screen Protector Product #2 (61K3rM5v51L)", 11.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61K3rM5v51L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      chargers: [
+        ["Charger Item (71HMVXTvt1L)", 19.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71HMVXTvt1L._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
+        ["Charger Product #1 (71Q98dE384L)", 18.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Q98dE384L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Charger Product #2 (71P86B4+uRL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71P86B4+uRL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ],
+      desktop: [
+        ["High Performance Desktop PC & Monitor Setup", 549.00, "https://placehold.co/300x300/ecfdf5/047857?text=Desktop+PC", "B0CC2JKVVF"],
+        ["Desktop Computer Product #1 (61o+q6yH32L)", 549.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61o+q6yH32L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Desktop Computer Product #2 (51ZSKLHQ9CL)", 579.00, "https://images-na.ssl-images-amazon.com/images/I/51ZSKLHQ9CL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF"]
+      ],
+      laptop: [
+        ["Slim & Fast Laptop Computer for Work & Study", 499.00, "https://placehold.co/300x300/ecfdf5/047857?text=Laptop", "B0CC2JKVVF"],
+        ["Laptop Product #1 (61bJpqBpecL)", 459.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61bJpqBpecL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Laptop Product #2 (711-KaPgihL)", 529.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711-KaPgihL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Laptop Product #3 (71WQKMOIn0L)", 599.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WQKMOIn0L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+      ]
+    };
+
+    Object.entries(catalogByCategory).forEach(([catKey, items]) => {
+      items.forEach(item => add(catKey, item[0], item[1], item[2], item[3]));
+    });
+
+    const categories = [
+      { id: "all", label: "All" },
+      { id: "mens_shoes", label: "Men's Shoes" },
+      { id: "womens_shoes", label: "Women's Shoes" },
+      { id: "mens", label: "Men's Clothing" },
+      { id: "womens", label: "Women's Clothing" },
+      { id: "sportswear", label: "Sportswear" },
+      { id: "kids", label: "Kids' Clothing" },
+      { id: "baby", label: "Baby Items" },
+      { id: "beauty", label: "Beauty & Cosmetics" },
+      { id: "electronics", label: "Electronics" },
+      { id: "cases", label: "Phone Cases" },
+      { id: "earbuds", label: "Headphones" },
+      { id: "screen", label: "Screen Protectors" },
+      { id: "chargers", label: "Chargers" },
+      { id: "desktop", label: "Desktop Computers" },
+      { id: "laptop", label: "Laptops" }
+    ];
+
+    let selectedCat = "all";
+    let cart = [];
+    let currentLang = "en";
+    let sliderIndex = 0;
+    let sliderTimer = null;
+
+    const translations = {
+      en: {
+        navHome: "Home", navAbout: "About", navContact: "Contact", navPrivacy: "Privacy",
+        cart: "Cart", yourCart: "Your Cart", emptyCart: "Your cart is empty. Add some products!",
+        total: "Total", cartNote: "Payment and shipping are handled directly by Amazon.",
+        buyNow: "Buy on Amazon", addToCart: "Add to Cart", remove: "Remove",
+        added: "Added to cart!", sent: "Message sent!",
+        aboutTitle: "About BestBuy The World",
+        aboutP1: "BestBuy The World is an Amazon Affiliate store organizing curated products by category for easy browsing.",
+        aboutLi1: "Men's Shoes, Women's Shoes, Men's & Women's Clothing, Sportswear, Kids' & Baby Items",
+        aboutLi2: "Beauty & Cosmetics",
+        aboutLi3: "Electronics, Phone Cases, Headphones, Screen Protectors & Chargers",
+        aboutLi4: "Desktop Computers & Laptops",
+        contactTitle: "Contact Us", contactDesc: "Have questions or want to collaborate? Send us a message.",
+        sendMsg: "Send Message", privacyTitle: "Privacy Policy",
+        privacyP1: "We respect your privacy. Purchases and payments are handled directly by Amazon when you click through.",
+        privacyP2: "As an Amazon Associate I earn from qualifying purchases."
+      },
+      km: {
+        navHome: "ទំព័រដើម", navAbout: "អំពីយើង", navContact: "ទំនាក់ទំនង", navPrivacy: "ឯកជនភាព",
+        cart: "រទេះ", yourCart: "រទេះទំនិញរបស់អ្នក", emptyCart: "រទេះនៅទទេ។ សូមបន្ថែមផលិតផលខ្លះ!",
+        total: "សរុប", cartNote: "ការទូទាត់ និងការដឹកជញ្ជូននឹងត្រូវបានធ្វើឡើងដោយផ្ទាល់តាមរយៈ Amazon។",
+        buyNow: "ទិញឥឡូវនេះ", addToCart: "បន្ថែមចូលរទេះ", remove: "លុប",
+        added: "បានបន្ថែមចូលរទេះ!", sent: "សារបានផ្ញើរួចរាល់!",
+        aboutTitle: "អំពី BestBuy The World",
+        aboutP1: "BestBuy The World គឺជាគេហទំព័រ Amazon Affiliate ដែលប្រមូលផ្តុំផលិតផលល្អៗពី Amazon តាមប្រភេទមុខទំនិញនីមួយៗ។",
+        aboutLi1: "ស្បែកជើងបុរស ស្បែកជើងស្ត្រី ខោអាវបុរស-ស្ត្រី កីឡា កូនក្មេង និងសម្ភារៈទារក",
+        aboutLi2: "គ្រឿងសម្អាង និងថែរក្សាសម្រស់",
+        aboutLi3: "អេឡិចត្រូនិច សំបកទូរស័ព្ទ កាស ស្រ្គីនការពារ និងឆ្នាំងសាក",
+        aboutLi4: "កុំព្យូទ័រលើតុ និងកុំព្យូទ័រយួរដៃ",
+        contactTitle: "ទំនាក់ទំនងយើង", contactDesc: "មានសំណួរ ឬចង់សហការ? សូមផ្ញើសារមកយើង។",
+        sendMsg: "ផ្ញើសារ", privacyTitle: "គោលការណ៍ឯកជនភាព",
+        privacyP1: "យើងគោរពឯកជនភាពរបស់អ្នក។ ការទិញ និងការទូទាត់ប្រាក់ត្រូវបានគ្រប់គ្រងដោយ Amazon។",
+        privacyP2: "As an Amazon Associate I earn from qualifying purchases."
+      },
+      ko: {
+        navHome: "홈", navAbout: "소개", navContact: "문의", navPrivacy: "개인정보",
+        cart: "장바구니", yourCart: "장바구니", emptyCart: "장바구니가 비어 있습니다!",
+        total: "합계", cartNote: "결제 및 배송은 아마존에서 직접 처리됩니다.",
+        buyNow: "지금 구매", addToCart: "장바구니 담기", remove: "삭제",
+        added: "장바구니에 추가되었습니다!", sent: "메시지가 전송되었습니다!",
+        aboutTitle: "BestBuy The World 소개",
+        aboutP1: "BestBuy The World는 카테고리별로 엄선된 아마존 상품을 쉽게 둘러볼 수 있는 제휴 스토어입니다.",
+        aboutLi1: "남성화, 여성화, 남녀 의류, 스포츠, 아동 및 유아용품",
+        aboutLi2: "뷰티 및 화장품",
+        aboutLi3: "전자제품, 휴대폰 케이스, 이어폰, 보호필름, 충전기",
+        aboutLi4: "데스크톱 및 노트북",
+        contactTitle: "문의하기", contactDesc: "궁금한 점이나 협업 문의가 있으면 메시지를 보내주세요.",
+        sendMsg: "메시지 보내기", privacyTitle: "개인정보 처리방침",
+        privacyP1: "저희는 귀하의 개인정보를 존중합니다. 구매 및 결제는 아마존에서 처리됩니다.",
+        privacyP2: "As an Amazon Associate I earn from qualifying purchases."
+      },
+      vi: {
+        navHome: "Trang chủ", navAbout: "Giới thiệu", navContact: "Liên hệ", navPrivacy: "Bảo mật",
+        cart: "Giỏ hàng", yourCart: "Giỏ hàng của bạn", emptyCart: "Giỏ hàng trống!",
+        total: "Tổng cộng", cartNote: "Thanh toán và vận chuyển được Amazon xử lý trực tiếp.",
+        buyNow: "Mua ngay", addToCart: "Thêm vào giỏ", remove: "Xóa",
+        added: "Đã thêm vào giỏ hàng!", sent: "Tin nhắn đã được gửi!",
+        aboutTitle: "Về BestBuy The World",
+        aboutP1: "BestBuy The World là cửa hàng Amazon Affiliate phân loại sản phẩm rõ ràng theo từng danh mục.",
+        aboutLi1: "Giày nam, giày nữ, thời trang nam nữ, thể thao, trẻ em & đồ dùng em bé",
+        aboutLi2: "Mỹ phẩm & làm đẹp",
+        aboutLi3: "Điện tử, ốp lưng, tai nghe, kính cường lực, sạc",
+        aboutLi4: "Máy tính để bàn & laptop",
+        contactTitle: "Liên hệ", contactDesc: "Bạn có câu hỏi hoặc muốn hợp tác? Hãy gửi tin nhắn cho chúng tôi.",
+        sendMsg: "Gửi tin nhắn", privacyTitle: "Chính sách bảo mật",
+        privacyP1: "Chúng tôi tôn trọng quyền riêng tư của bạn. Giao dịch mua hàng được thực hiện trực tiếp tại Amazon.",
+        privacyP2: "As an Amazon Associate I earn from qualifying purchases."
+      }
+    };
+
+    function renderCategories() {
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = categories.map(c => `
+        <button class="cat-pill ${selectedCat === c.id ? "active" : ""}" onclick="selectCategory('${c.id}')
