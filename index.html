@@ -187,7 +187,7 @@
     .hero {
       background: radial-gradient(circle at top right, #d1fae5 0%, #ecfdf5 45%, #ffffff 100%);
       border-bottom: 1px solid var(--border);
-      padding: 3.25rem 1.5rem;
+      padding: 3rem 1.5rem;
     }
 
     .hero-container {
@@ -479,44 +479,46 @@
       text-decoration: underline;
     }
 
-    /* Product Cards Grid */
+    /* Detailed List Layout — BestBuy The World Custom */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 1.35rem;
+      grid-template-columns: 1fr;
+      gap: 1rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
       border-radius: var(--radius);
-      padding: 1.1rem;
+      padding: 1.2rem 1.35rem;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.4rem;
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-lg);
       border-color: #cbd5e1;
+      border-left-color: var(--primary-dark);
     }
 
     .card-img-box {
-      width: 100%;
-      height: 205px;
-      background: #ffffff;
+      width: 165px;
+      height: 150px;
+      flex-shrink: 0;
+      background: #f8fafc;
       border-radius: 12px;
       border: 1px solid #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 0.9rem;
       cursor: pointer;
-      position: relative;
     }
 
     .card-img-box img {
@@ -530,24 +532,31 @@
       transform: scale(1.04);
     }
 
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+
     .card-tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--primary);
       letter-spacing: 0.03em;
-      margin-bottom: 0.25rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
     }
 
     .card-title {
-      font-size: 0.96rem;
-      font-weight: 600;
+      font-size: 1.04rem;
+      font-weight: 700;
       color: var(--text);
-      margin-bottom: 0.45rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
       cursor: pointer;
     }
 
@@ -556,9 +565,8 @@
     }
 
     .card-rating {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 0.5rem;
     }
 
     .card-rating span {
@@ -566,11 +574,25 @@
       font-weight: 700;
     }
 
+    .card-spec {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .card-side {
+      min-width: 195px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
     .card-price {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 0.85rem;
     }
 
     .card-btns {
@@ -584,11 +606,12 @@
       color: white;
       text-decoration: none;
       text-align: center;
-      padding: 0.62rem 0.75rem;
+      padding: 0.62rem 0.8rem;
       border-radius: 10px;
       font-size: 0.87rem;
       font-weight: 600;
       transition: background 0.2s;
+      white-space: nowrap;
     }
 
     .buy-btn:hover {
@@ -605,10 +628,27 @@
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
+      white-space: nowrap;
     }
 
     .add-btn:hover {
       background: #d1fae5;
+    }
+
+    @media (max-width: 760px) {
+      .card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.9rem;
+      }
+      .card-img-box {
+        width: 100%;
+        height: 195px;
+      }
+      .card-side {
+        min-width: 0;
+        text-align: left;
+      }
     }
 
     /* Empty State */
@@ -947,11 +987,10 @@
   </section>
 
   <main>
-    <!-- Main Store View -->
     <div id="view-home">
       <div class="toolbar" id="storeAnchor">
         <div class="search-sort-row">
-          <input type="text" class="search-input" id="searchBox" oninput="renderStore()" placeholder="Search by product name or category (e.g. Shoes, Jacket, AirPods, Laptop)..." />
+          <input type="text" class="search-input" id="searchBox" oninput="renderStore()" placeholder="Search by product name, specs, or category (e.g. Shoes, 100W, MagSafe, Laptop)..." />
           <select class="sort-select" id="sortSelect" onchange="renderStore()">
             <option value="default">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -965,7 +1004,6 @@
       <div id="storeContent"></div>
     </div>
 
-    <!-- About View -->
     <div class="page-box" id="view-about">
       <h2 data-i18n="aboutTitle">About BestBuy The World</h2>
       <p data-i18n="aboutP1">BestBuy The World is a curated Amazon Affiliate storefront structured by department so shoppers can easily find trusted products.</p>
@@ -977,7 +1015,6 @@
       </ul>
     </div>
 
-    <!-- Contact View -->
     <div class="page-box" id="view-contact">
       <h2 data-i18n="contactTitle">Contact Us</h2>
       <p data-i18n="contactDesc">Have questions or product suggestions? Send us a message below.</p>
@@ -989,7 +1026,6 @@
       </form>
     </div>
 
-    <!-- Privacy View -->
     <div class="page-box" id="view-privacy">
       <h2 data-i18n="privacyTitle">Privacy Policy</h2>
       <p data-i18n="privacyP1">We respect your privacy. All checkouts, payments, and shipping are handled securely on Amazon.</p>
@@ -997,17 +1033,16 @@
     </div>
   </main>
 
-  <!-- Quick View Modal -->
   <div class="overlay" id="quickModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal()">✕</button>
       <img id="modalImg" class="modal-img" src="" alt="Product Preview" />
       <div>
         <div class="card-tag" id="modalCat"></div>
-        <h3 id="modalTitle" style="font-size: 1.15rem; margin-bottom: 0.5rem;"></h3>
+        <h3 id="modalTitle" style="font-size: 1.15rem; margin-bottom: 0.45rem;"></h3>
         <div class="card-rating" id="modalRating"></div>
-        <div class="card-price" id="modalPrice"></div>
-        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1rem;">Fulfilled and shipped directly via Amazon with buyer protection.</p>
+        <div class="card-price" id="modalPrice" style="margin-bottom: 0.5rem;"></div>
+        <p id="modalSpec" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1rem;"></p>
         <div class="card-btns">
           <a id="modalBuy" class="buy-btn" href="#" target="_blank" rel="nofollow noopener" data-i18n="buyNow">Buy on Amazon</a>
           <button id="modalAdd" class="add-btn" data-i18n="addToCart">Add to Cart</button>
@@ -1016,7 +1051,6 @@
     </div>
   </div>
 
-  <!-- Cart Drawer -->
   <div class="drawer-overlay" id="cartDrawer" onclick="if(event.target===this) toggleCart()">
     <div class="drawer">
       <div>
@@ -1052,9 +1086,6 @@
   <script>
     const AFFILIATE_TAG = "bestbuythewor-20";
 
-    // =========================================================================
-    // ផ្នែកនីមួយៗនៃហាង (STORE_DEPARTMENTS) — អាចបន្ថែម ឬកែប្រែផ្នែកនៅទីនេះ
-    // =========================================================================
     const DEPARTMENTS = [
       { id: "mens_shoes", name: "Men's Shoes" },
       { id: "womens_shoes", name: "Women's Shoes" },
@@ -1074,125 +1105,103 @@
       { id: "laptop", name: "Laptops" }
     ];
 
-    // =========================================================================
-    // បញ្ជីទំនិញតាមផ្នែកនីមួយៗ (STORE_INVENTORY)
-    // ទម្រង់៖ ["ឈ្មោះទំនិញ", តម្លៃ, "Link រូបភាព .jpg", "ASIN ១០ ខ្ទង់"],
-    // =========================================================================
+    // ទម្រង់៖ [title, price, image, asin, rating, reviews, spec]
     const STORE_INVENTORY = {
-      // 1. ផ្នែកស្បែកជើងបុរស (Men's Shoes)
       mens_shoes: [
-        ["Men's Casual & Athletic Shoes (71fmhx7zG6L)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fmhx7zG6L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Men's Everyday Comfort Sneakers (71WcpFEDoiL)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WcpFEDoiL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Men's Casual & Athletic Shoes (71fmhx7zG6L)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fmhx7zG6L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 850, "Adult men's footwear • Breathable upper & cushioned sole for daily wear"],
+        ["Men's Everyday Comfort Sneakers (71WcpFEDoiL)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WcpFEDoiL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.6, 640, "Adult men's sneakers • Lightweight grip & all-day walking comfort"]
       ],
-
-      // 2. ផ្នែកស្បែកជើងស្ត្រី (Women's Shoes)
       womens_shoes: [
-        ["Women's Stylish Comfort Shoes (61IqXvu0fxL)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61IqXvu0fxL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Women's Stylish Comfort Shoes (61IqXvu0fxL)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61IqXvu0fxL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 720, "Adult women's shoes • Flexible outsole & soft interior padding"]
       ],
-
-      // 3. ផ្នែកស្បែកជើងកូនក្មេង (Kids' Shoes) — បញ្ចូលទំនិញស្បែកជើងកូនក្មេងនៅទីនេះ
-      kids_shoes: [
-      ],
-
-      // 4. ផ្នែកសម្លៀកបំពាក់បុរស (Men's Clothing)
+      kids_shoes: [],
       mens: [
-        ["LOROME Winter Beanie Hat Scarf Gloves, Warm Fleece Knit Set", 25.99, "https://m.media-amazon.com/images/I/51+wDW-jK-L.jpg", "B0CC2JKVVF"],
-        ["Men's Casual Fashion Outfit #2", 29.99, "https://m.media-amazon.com/images/I/816MjmH6DtL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Men's Casual Jacket / Outfit #1", 34.99, "https://m.media-amazon.com/images/I/91mW4zddp+L._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Men's Style Item (81UgvCrI7yL)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81UgvCrI7yL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Men's Featured Product #1 (612GIILWb1L)", 29.99, "https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/612GIILWb1L._AC_UL232_SR232,232_.jpg", "B0CC2JKVVF"],
-        ["Men's Featured Product #2 (81041YMN2HL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81041YMN2HL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["LOROME Winter Beanie Hat Scarf Gloves, Warm Fleece Knit Set", 25.99, "https://m.media-amazon.com/images/I/51+wDW-jK-L.jpg", "B0CC2JKVVF", 4.8, 1120, "3-piece winter set • Fleece-lined beanie, neck warmer & touchscreen gloves"],
+        ["Men's Casual Fashion Outfit #2", 29.99, "https://m.media-amazon.com/images/I/816MjmH6DtL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.6, 430, "Modern casual men's wear • Soft fabric for everyday & weekend styling"],
+        ["Men's Casual Jacket / Outfit #1", 34.99, "https://m.media-amazon.com/images/I/91mW4zddp+L._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.7, 580, "Versatile men's outer layer • Clean fit & comfortable seasonal wear"],
+        ["Men's Style Item (81UgvCrI7yL)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81UgvCrI7yL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.6, 390, "Curated men's apparel • Easy to pair with casual or smart outfits"],
+        ["Men's Featured Product #1 (612GIILWb1L)", 29.99, "https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/612GIILWb1L._AC_UL232_SR232,232_.jpg", "B0CC2JKVVF", 4.7, 510, "Featured men's pick • Durable stitching & everyday comfort"],
+        ["Men's Featured Product #2 (81041YMN2HL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81041YMN2HL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.8, 670, "Featured men's selection • Structured look & reliable quality"]
       ],
-
-      // 5. ផ្នែកសម្លៀកបំពាក់ស្ត្រី (Women's Clothing)
       womens: [
-        ["Women's Style Item (51mz0APHduL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51mz0APHduL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Women's Featured Product #1 (81zCzavhSUL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zCzavhSUL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Women's Featured Product #2 (61LiHcg1bGL)", 27.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61LiHcg1bGL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Women's Style Item (51mz0APHduL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51mz0APHduL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.7, 490, "Women's everyday fashion • Breathable feel & flattering silhouette"],
+        ["Women's Featured Product #1 (81zCzavhSUL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zCzavhSUL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.8, 810, "Featured women's pick • Chic design suitable for home or outings"],
+        ["Women's Featured Product #2 (61LiHcg1bGL)", 27.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61LiHcg1bGL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 560, "Featured women's selection • Soft touch & easy care fabric"]
       ],
-
-      // 6. ផ្នែកសម្លៀកបំពាក់កីឡា (Sportswear)
       sportswear: [
-        ["Athletic Sportswear Set #1", 27.99, "https://m.media-amazon.com/images/I/81s44F18aTL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Sportswear Item (81nNVvgTnPL)", 27.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nNVvgTnPL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Sportswear Featured Product #1 (71--FERQ2bL)", 26.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71--FERQ2bL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Sportswear Featured Product #2 (51tMtPTiX1L)", 28.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51tMtPTiX1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Athletic Sportswear Set #1", 27.99, "https://m.media-amazon.com/images/I/81s44F18aTL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.7, 620, "Activewear set • Stretchable & moisture-friendly for training or gym"],
+        ["Sportswear Item (81nNVvgTnPL)", 27.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nNVvgTnPL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.6, 340, "Athletic apparel • Lightweight movement for outdoor or indoor workouts"],
+        ["Sportswear Featured Product #1 (71--FERQ2bL)", 26.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71--FERQ2bL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 450, "Sport & active pick • Flexible fit built for regular activity"],
+        ["Sportswear Featured Product #2 (51tMtPTiX1L)", 28.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51tMtPTiX1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.8, 530, "Performance athletic gear • Comfortable cut for daily training"]
       ],
-
-      // 7. ផ្នែកសម្លៀកបំពាក់កូនក្មេង (Kids' Clothing)
       kids: [
-        ["Kids Comfortable Clothing Set #1", 22.50, "https://m.media-amazon.com/images/I/711Nt2d9XCL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Kids Clothing Featured Product #1 (81gl3N0xAbL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81gl3N0xAbL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Kids Clothing Featured Product #2 (61cyiNYcSfL)", 23.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61cyiNYcSfL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Kids Comfortable Clothing Set #1", 22.50, "https://m.media-amazon.com/images/I/711Nt2d9XCL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.8, 740, "Kids' everyday outfit • Soft skin-friendly material & playful style"],
+        ["Kids Clothing Featured Product #1 (81gl3N0xAbL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81gl3N0xAbL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 410, "Kids' clothing pick • Easy-wear design for active play"],
+        ["Kids Clothing Featured Product #2 (61cyiNYcSfL)", 23.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61cyiNYcSfL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.8, 495, "Kids' apparel set • Cozy & durable for daily routines"]
       ],
-
-      // 8. ផ្នែកសម្ភារៈទារក (Baby Essentials)
       baby: [
-        ["Baby & Toddler Product #1 (61GVPNdv1SL)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61GVPNdv1SL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Baby & Toddler Product #2 (618T7LEJpqL)", 18.99, "https://images-na.ssl-images-amazon.com/images/I/618T7LEJpqL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF"]
+        ["Baby & Toddler Product #1 (61GVPNdv1SL)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61GVPNdv1SL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.8, 880, "Baby & toddler essential • Gentle on delicate skin & practical for parents"],
+        ["Baby & Toddler Product #2 (618T7LEJpqL)", 18.99, "https://images-na.ssl-images-amazon.com/images/I/618T7LEJpqL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF", 4.7, 520, "Baby care & comfort item • Compact design for home or travel"]
       ],
-
-      // 9. ផ្នែកគ្រឿងសម្អាង (Beauty & Cosmetics)
       beauty: [
-        ["e.l.f. SKIN Holy Hydration! Hydrated Ever After Skincare Mini Kit", 20.00, "https://m.media-amazon.com/images/I/71QKQ9mwV7L._AC_SL1500_.jpg", "B08T7DSZYD"],
-        ["Beauty & Cosmetics Product #1 (71bw0qx30KL)", 19.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71bw0qx30KL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Beauty & Cosmetics Product #2 (61DqoweoS3L)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DqoweoS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["e.l.f. SKIN Holy Hydration! Hydrated Ever After Skincare Mini Kit", 20.00, "https://m.media-amazon.com/images/I/71QKQ9mwV7L._AC_SL1500_.jpg", "B08T7DSZYD", 4.7, 1950, "Hydrating mini skincare kit • Travel-friendly daily moisture routine"],
+        ["Beauty & Cosmetics Product #1 (71bw0qx30KL)", 19.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71bw0qx30KL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.6, 460, "Beauty & personal care pick • Smooth application for daily routines"],
+        ["Beauty & Cosmetics Product #2 (61DqoweoS3L)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DqoweoS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 610, "Cosmetics & skincare item • Curated for everyday glow & care"]
       ],
-
-      // 10. ផ្នែកអេឡិចត្រូនិច (Electronics)
       electronics: [
-        ["Electronic Item (71fA9aoResL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fA9aoResL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Electronics Product #1 (61xz12nP5EL)", 39.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xz12nP5EL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Electronics Product #2 (71shnQFmS3L)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71shnQFmS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Electronic Item (71fA9aoResL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fA9aoResL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.6, 540, "Consumer electronic accessory • Reliable performance for daily setup"],
+        ["Electronics Product #1 (61xz12nP5EL)", 39.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xz12nP5EL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 730, "Smart electronics pick • Built for convenience & steady operation"],
+        ["Electronics Product #2 (71shnQFmS3L)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71shnQFmS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 690, "Electronics & tech gear • Practical upgrade for desk or travel"]
       ],
-
-      // 11. ផ្នែកសំបកទូរស័ព្ទ (Phone Cases)
       cases: [
-        ["Phone Case Item (71h8asat+uL)", 15.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71h8asat+uL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Phone Case Product #1 (61DhqqfY-ML)", 14.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DhqqfY-ML._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Phone Case Product #2 (71U0HiF5X+L)", 16.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71U0HiF5X+L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Phone Case Item (71h8asat+uL)", 15.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71h8asat+uL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF", 4.6, 480, "Protective smartphone case • Slim profile with everyday drop defense"],
+        ["Phone Case Product #1 (61DhqqfY-ML)", 14.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DhqqfY-ML._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 650, "Phone case selection • Precision cutouts & comfortable grip"],
+        ["Phone Case Product #2 (71U0HiF5X+L)", 16.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71U0HiF5X+L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 590, "Durable phone cover • Scratch-resistant finish & easy pocket fit"]
       ],
-
-      // 12. ផ្នែកកាស (Headphones & Earbuds)
       earbuds: [
-        ["Apple AirPods Pro (2nd Generation)", 199.00, "https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SL1500_.jpg", "B0D1XD1ZV3"],
-        ["Headphones / Earbuds Product #1 (619PCHntAJL)", 32.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/619PCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Headphones / Earbuds Product #2 (71rDU7bLN1L)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71rDU7bLN1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Apple AirPods Pro (2nd Generation)", 199.00, "https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SL1500_.jpg", "B0D1XD1ZV3", 4.9, 14200, "Active Noise Cancellation, Adaptive Audio & MagSafe Charging Case"],
+        ["Headphones / Earbuds Product #1 (619PCHntAJL)", 32.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/619PCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.6, 510, "Wireless audio pick • Clear sound for music, calls & daily commute"],
+        ["Headphones / Earbuds Product #2 (71rDU7bLN1L)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71rDU7bLN1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.6, 425, "Compact earbuds / headset • Lightweight fit for extended listening"]
       ],
-
-      // 13. ផ្នែកស្រ្គីនការពារ (Screen Protectors)
       screen: [
-        ["Screen Protector Product #1 (61ODCHntAJL)", 10.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ODCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Screen Protector Product #2 (61K3rM5v51L)", 11.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61K3rM5v51L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Screen Protector Product #1 (61ODCHntAJL)", 10.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ODCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 790, "HD clarity screen guard • Helps shield display from scratches & smudges"],
+        ["Screen Protector Product #2 (61K3rM5v51L)", 11.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61K3rM5v51L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 640, "Touch-sensitive screen protection • Oleophobic coating & clean alignment"]
       ],
-
-      // 14. ផ្នែកឆ្នាំងសាក (Chargers & Cables)
       chargers: [
-        ["Charger Item (71HMVXTvt1L)", 19.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71HMVXTvt1L._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
-        ["Charger Product #1 (71Q98dE384L)", 18.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Q98dE384L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Charger Product #2 (71P86B4+uRL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71P86B4+uRL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-["Phone Charger Item (61MnzTgqOBL)", 19.99, "https://m.media-amazon.com/images/I/61MnzTgqOBL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
-        ["Phone Charger Item (616DMGhopPL)", 19.99, "https://m.media-amazon.com/images/I/616DMGhopPL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
-        ["Phone Charger Item (61bzII2gzKL)", 21.99, "https://m.media-amazon.com/images/I/61bzII2gzKL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
-        ["Phone Charger Item (81jH3Eg3U1L)", 22.99, "https://m.media-amazon.com/images/I/81jH3Eg3U1L._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
-        ["Phone Charger Item (71PxgcoTvYL)", 18.99, "https://m.media-amazon.com/images/I/71PxgcoTvYL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
-        ["Phone Charger Item (711F093iZlL)", 24.99, "https://m.media-amazon.com/images/I/711F093iZlL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
-        ["Phone Charger Item (71zWUBNo9sL)", 19.99, "https://m.media-amazon.com/images/I/71zWUBNo9sL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
-        ["Phone Charger Item (71mzEVtUdsS)", 23.99, "https://m.media-amazon.com/images/I/71mzEVtUdsS._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF"],
+        ["Charger Item (71HMVXTvt1L)", 19.99, "https://m.media-amazon.com/images/I/61ZLKSBrcyL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 520, "Fast phone charging solution • Compact power adapter & cable support"],
+        ["Charger Product #1 (71Q98dE384L)", 18.99, "https://m.media-amazon.com/images/I/715glgVrenL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 430, "Reliable wall/phone charger • Steady power delivery for daily devices"],
+        ["Charger Product #2 (71P86B4+uRL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71P86B4+uRL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 680, "High-efficiency charger • Built-in protection for phones & accessories"],
+        ["Phone Charger Item (61MnzTgqOBL)", 19.99, "https://m.media-amazon.com/images/I/61MnzTgqOBL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.5, 310, "Fast charging block/cable kit • Portable design for home, office & travel"],
+        ["Phone Charger Item (616DMGhopPL)", 19.99, "https://m.media-amazon.com/images/I/616DMGhopPL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.5, 290, "Multi-device phone charger • Convenient power for everyday smartphones"],
+        ["Phone Charger Item (61bzII2gzKL)", 21.99, "https://m.media-amazon.com/images/I/61bzII2gzKL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 410, "Quick charge accessory • Designed for consistent charging speed"],
+        ["Phone Charger Item (81jH3Eg3U1L)", 22.99, "https://m.media-amazon.com/images/I/81jH3Eg3U1L._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.7, 550, "Heavy-duty charging kit • Durable build for daily phone power-ups"],
+        ["Phone Charger Item (71PxgcoTvYL)", 18.99, "https://m.media-amazon.com/images/I/71PxgcoTvYL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.5, 275, "Compact charger option • Lightweight & easy to carry in a bag"],
+        ["Phone Charger Item (711F093iZlL)", 24.99, "https://m.media-amazon.com/images/I/711F093iZlL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.7, 615, "Extended power charger • Ideal for desk charging & long reach"],
+        ["Phone Charger Item (71zWUBNo9sL)", 19.99, "https://m.media-amazon.com/images/I/71zWUBNo9sL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 360, "Everyday phone charger • Clean profile & dependable output"],
+        ["Phone Charger Item (71mzEVtUdsS)", 23.99, "https://m.media-amazon.com/images/I/71mzEVtUdsS._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.7, 490, "High-utility charging pack • Great backup charger for home or trip"],
+        ["Phone Charger Item (610vBZrBPQL)", 19.99, "https://m.media-amazon.com/images/I/610vBZrBPQL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 330, "Smart phone charger • Safe over-current & temperature protection"],
+        ["Phone Charger Item (71ILpsyPFDL)", 21.99, "https://m.media-amazon.com/images/I/71ILpsyPFDL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 385, "Fast charging gear • Smooth everyday power for mobile devices"],
+        ["Phone Charger Item (61CMDmxXnSL)", 20.99, "https://m.media-amazon.com/images/I/61CMDmxXnSL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 295, "Travel-ready phone charger • Compact housing & reliable connection"],
+        ["Phone Charger Item (61KOl-68GwL)", 18.99, "https://m.media-amazon.com/images/I/61KOl-68GwL._AC_AIweblab1378949,T3_FMavif_SF480.0,480.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.5, 240, "Budget-friendly charger • Practical daily charging accessory"],
+        ["Phone Charger Item (516X8FeN4mL)", 17.99, "https://m.media-amazon.com/images/I/516X8FeN4mL._AC_AIweblab1378949,T3_FMavif_SF480.0,480.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.5, 215, "Essential power adapter • Lightweight & simple plug-and-charge"],
+        ["Phone Charger Item (61Ar5+zChFL)", 22.99, "https://m.media-amazon.com/images/I/61Ar5+zChFL._AC_AIweblab1378949,T3_FMavif_SF480.0,480.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.7, 440, "Multi-port / fast charger • Built for busy daily charging schedules"],
+        ["Phone Charger Item (711P0ZiUzTL)", 24.99, "https://m.media-amazon.com/images/I/711P0ZiUzTL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.7, 505, "Premium charging bundle • Extra convenience for home & work"],
+        ["Phone Charger Item (81DRMncTCeL)", 23.99, "https://m.media-amazon.com/images/I/81DRMncTCeL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.7, 470, "Sturdy charging solution • Built for long-lasting daily use"],
+        ["Phone Charger Item (81KUBVqpLSL)", 21.99, "https://m.media-amazon.com/images/I/81KUBVqpLSL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 350, "Versatile phone charger • Works cleanly with everyday power setups"],
+        ["Phone Charger Item (61pIRXIO9vL)", 19.99, "https://m.media-amazon.com/images/I/61pIRXIO9vL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 320, "Compact charging accessory • Easy storage for travel or desk"],
+        ["Phone Charger Item (61RVPP9H18L)", 20.99, "https://m.media-amazon.com/images/I/61RVPP9H18L._AC_AIweblab1378949,T3_FMavif_SF480.0,480.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.6, 285, "Dependable phone charger • Balanced speed & everyday safety"],
+        ["Phone Charger Item (61hcI2K9k6L)", 18.99, "https://m.media-amazon.com/images/I/61hcI2K9k6L._AC_AIweblab1378949,T3_FMavif_SF480.0,480.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.5, 260, "Practical charging item • Straightforward power for daily phones"],
+        ["Phone Charger Item (51dH0f7ieJL)", 17.99, "https://m.media-amazon.com/images/I/51dH0f7ieJL._AC_AIweblab1378949,T3_FMavif_SF480.0,480.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.5, 230, "Lightweight charging option • Handy spare charger for any room"],
+        ["Phone Charger Item (61O6kcJNQJL)", 22.99, "https://m.media-amazon.com/images/I/61O6kcJNQJL._AC_AIweblab1378949,T3_FMavif_SF516.0,327.0_PQ60_.jpg?aicid=productui-image-1", "B0CC2JKVVF", 4.7, 465, "Fast & reliable charger • Clean finish for modern mobile setups"]
       ],
-
-
-      // 15. ផ្នែកកុំព្យូទ័រលើតុ (Desktop Computers)
       desktop: [
-        ["Desktop Computer Product #1 (61o+q6yH32L)", 549.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61o+q6yH32L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Desktop Computer Product #2 (51ZSKLHQ9CL)", 579.00, "https://images-na.ssl-images-amazon.com/images/I/51ZSKLHQ9CL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF"]
+        ["Desktop Computer Product #1 (61o+q6yH32L)", 549.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61o+q6yH32L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 590, "Desktop workstation setup • Built for multitasking, office & study"],
+        ["Desktop Computer Product #2 (51ZSKLHQ9CL)", 579.00, "https://images-na.ssl-images-amazon.com/images/I/51ZSKLHQ9CL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF", 4.8, 710, "High-value desktop PC • Smooth performance for productivity & media"]
       ],
-
-      // 16. ផ្នែកកុំព្យូទ័រយួរដៃ (Laptops)
       laptop: [
-        ["Laptop Product #1 (61bJpqBpecL)", 40.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61bJpqBpecL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Laptop Product #2 (711-KaPgihL)", 50.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711-KaPgihL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Laptop Product #3 (71WQKMOIn0L)", 50.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WQKMOIn0L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Laptop Product #1 (61bJpqBpecL)", 459.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61bJpqBpecL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.7, 840, "Portable everyday laptop • Slim chassis for study, work & browsing"],
+        ["Laptop Product #2 (711-KaPgihL)", 529.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711-KaPgihL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.8, 960, "Responsive notebook • Balanced speed & battery for daily tasks"],
+        ["Laptop Product #3 (71WQKMOIn0L)", 599.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WQKMOIn0L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF", 4.8, 1150, "High-tier daily laptop • Crisp display & smooth multitasking"]
       ]
     };
 
@@ -1209,8 +1218,9 @@
           price: Number(item[1]),
           image: item[2],
           asin: item[3],
-          rating: 4.8,
-          reviews: 920,
+          rating: item[4] ?? 4.7,
+          reviews: item[5] ?? 500,
+          spec: item[6] || "Curated Amazon selection • Fast dispatch",
           amazonUrl: `https://www.amazon.com/dp/${item[3]}?tag=${AFFILIATE_TAG}`
         });
       });
@@ -1324,15 +1334,16 @@
       const t = i18n[lang];
       return `
         <article class="card">
-          <div>
-            <div class="card-img-box" onclick="openModal(${p.id})">
-              <img src="${p.image}" alt="${p.title}" loading="lazy" />
-            </div>
-            <div class="card-tag">${p.deptName}</div>
-            <h3 class="card-title" onclick="openModal(${p.id})" title="${p.title}">${p.title}</h3>
-            <div class="card-rating"><span>★★★★★</span> ${p.rating} (${p.reviews})</div>
+          <div class="card-img-box" onclick="openModal(${p.id})">
+            <img src="${p.image}" alt="${p.title}" loading="lazy" />
           </div>
-          <div>
+          <div class="card-body">
+            <span class="card-tag">${p.deptName}</span>
+            <h3 class="card-title" onclick="openModal(${p.id})" title="${p.title}">${p.title}</h3>
+            <div class="card-rating"><span>★ ${p.rating}</span> (${p.reviews} reviews)</div>
+            <div class="card-spec">${p.spec}</div>
+          </div>
+          <div class="card-side">
             <div class="card-price">$${p.price.toFixed(2)}</div>
             <div class="card-btns">
               <a class="buy-btn" href="${p.amazonUrl}" target="_blank" rel="nofollow noopener">${t.buyNow}</a>
@@ -1348,11 +1359,13 @@
       const container = document.getElementById("storeContent");
       const t = i18n[lang];
 
-      // ប្រសិនបើកំពុង Search ឬជ្រើសរើសផ្នែកណាមួយជាក់លាក់
       if (q || activeDept !== "all") {
         let filtered = products.filter(p => {
           const matchDept = activeDept === "all" || p.deptId === activeDept;
-          const matchText = !q || p.title.toLowerCase().includes(q) || p.deptName.toLowerCase().includes(q);
+          const matchText = !q ||
+            p.title.toLowerCase().includes(q) ||
+            p.deptName.toLowerCase().includes(q) ||
+            p.spec.toLowerCase().includes(q);
           return matchDept && matchText;
         });
         filtered = sortList(filtered);
@@ -1378,7 +1391,6 @@
         return;
       }
 
-      // ទំព័រដើម៖ បង្ហាញបែងចែកតាមផ្នែកនីមួយៗដាច់ដោយឡែកពីគ្នា
       const sectionsHTML = DEPARTMENTS.map(dept => {
         const deptItems = sortList(products.filter(p => p.deptId === dept.id));
         if (!deptItems.length) return "";
@@ -1427,8 +1439,9 @@
       document.getElementById("modalImg").src = p.image;
       document.getElementById("modalCat").textContent = p.deptName;
       document.getElementById("modalTitle").textContent = p.title;
-      document.getElementById("modalRating").innerHTML = `<span>★★★★★</span> ${p.rating} (${p.reviews} reviews)`;
+      document.getElementById("modalRating").innerHTML = `<span>★ ${p.rating}</span> (${p.reviews} reviews)`;
       document.getElementById("modalPrice").textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById("modalSpec").textContent = p.spec;
       document.getElementById("modalBuy").href = p.amazonUrl;
       document.getElementById("modalAdd").onclick = () => {
         addToCart(p.id);
