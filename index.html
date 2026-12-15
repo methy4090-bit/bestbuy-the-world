@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BestBuy The World - Amazon Affiliate Store</title>
-  <meta name="description" content="BestBuy The World - Discover the best products from Amazon across Fashion, Shoes, Beauty, Electronics, Computers, and Accessories." />
+  <title>BestBuy The World — Curated Amazon Storefront</title>
+  <meta name="description" content="BestBuy The World — Shop curated Amazon products across Men's & Women's Shoes, Fashion, Beauty, Electronics, and Computers." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,15 +13,18 @@
       --primary: #059669;
       --primary-dark: #047857;
       --primary-light: #10b981;
-      --primary-bg: #ecfdf5;
+      --primary-soft: #ecfdf5;
+      --accent: #f59e0b;
       --bg: #f8fafc;
-      --card: #ffffff;
+      --surface: #ffffff;
       --text: #0f172a;
+      --text-secondary: #475569;
       --text-muted: #64748b;
       --border: #e2e8f0;
       --danger: #ef4444;
-      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.1);
       --radius: 16px;
     }
 
@@ -35,25 +38,41 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
+    /* Top Announcement Bar */
+    .top-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .top-bar span {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    /* Header */
     header {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
 
-    .nav-container {
-      max-width: 1280px;
+    .nav-wrap {
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,325 +80,467 @@
       flex-wrap: wrap;
     }
 
-    .logo {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--text);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
       text-decoration: none;
-      letter-spacing: -0.02em;
       cursor: pointer;
     }
 
-    .logo span {
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.025em;
+    }
+
+    .brand-name span {
       color: var(--primary);
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
-      gap: 0.5rem;
       align-items: center;
-      flex-wrap: wrap;
+      gap: 0.35rem;
     }
 
-    .nav-btn {
+    .nav-item {
       background: transparent;
       border: none;
       padding: 0.5rem 0.9rem;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .nav-btn:hover, .nav-btn.active {
-      background: var(--primary-bg);
+    .nav-item:hover, .nav-item.active {
+      background: var(--primary-soft);
       color: var(--primary-dark);
       font-weight: 600;
     }
 
-    .nav-actions {
+    .nav-tools {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
-    select.lang-select {
+    .lang-picker {
       padding: 0.45rem 0.75rem;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 0.9rem;
+      background: var(--surface);
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--text);
       cursor: pointer;
       outline: none;
     }
 
-    .cart-btn {
+    .cart-trigger {
       background: var(--primary);
       color: white;
       border: none;
-      padding: 0.5rem 1rem;
+      padding: 0.52rem 1rem;
       border-radius: 10px;
-      font-weight: 600;
       font-size: 0.9rem;
+      font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
       transition: background 0.2s;
+      box-shadow: var(--shadow-sm);
     }
 
-    .cart-btn:hover {
+    .cart-trigger:hover {
       background: var(--primary-dark);
     }
 
-    .cart-badge {
+    .cart-pill {
       background: white;
       color: var(--primary-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.1rem 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.1rem 0.48rem;
       border-radius: 999px;
     }
 
+    /* Hero Banner */
     .hero {
-      background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 60%, #f0fdf4 100%);
-      border-bottom: 1px solid #a7f3d0;
-      padding: 3rem 1.5rem;
-      text-align: center;
+      background: radial-gradient(circle at top right, #d1fae5 0%, #ecfdf5 45%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3.25rem 1.5rem;
     }
 
-    .hero-inner {
-      max-width: 820px;
+    .hero-container {
+      max-width: 1320px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
     }
 
-    .partner-pill {
+    @media (max-width: 860px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .badge-partner {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       background: white;
       color: var(--primary-dark);
-      font-size: 0.85rem;
-      font-weight: 600;
+      border: 1px solid #a7f3d0;
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      border: 1px solid #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: 600;
       margin-bottom: 1rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      box-shadow: var(--shadow-sm);
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
       font-weight: 800;
-      color: var(--text);
+      line-height: 1.18;
       letter-spacing: -0.03em;
-      margin-bottom: 0.75rem;
+      color: var(--text);
+      margin-bottom: 0.9rem;
     }
 
     .hero p {
       font-size: 1.05rem;
-      color: #334155;
-      margin-bottom: 1.5rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.6rem;
+      max-width: 580px;
     }
 
-    .hero-cta {
+    @media (max-width: 860px) {
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .hero-btns {
+        justify-content: center;
+      }
+    }
+
+    .btn-primary {
       background: var(--primary);
       color: white;
       border: none;
-      padding: 0.8rem 1.6rem;
+      padding: 0.8rem 1.5rem;
       border-radius: 12px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s, background 0.2s;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-md);
     }
 
-    .hero-cta:hover {
+    .btn-primary:hover {
       background: var(--primary-dark);
       transform: translateY(-1px);
     }
 
+    .btn-outline {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Spotlight Card inside Hero */
+    .spotlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .spotlight-img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 0.5rem;
+      border: 1px solid #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .spotlight-meta {
+      text-align: left;
+      flex: 1;
+    }
+
+    .spotlight-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .spotlight-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .spotlight-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Main Store Container */
     main {
-      max-width: 1280px;
+      max-width: 1320px;
       width: 100%;
       margin: 0 auto;
       padding: 2rem 1.5rem 4rem;
       flex: 1;
     }
 
-    .controls-box {
-      background: var(--card);
-      padding: 1.25rem;
-      border-radius: var(--radius);
+    /* Filter & Search Bar */
+    .toolbar {
+      background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
       margin-bottom: 2rem;
     }
 
-    .search-bar {
-      width: 100%;
-      padding: 0.85rem 1.1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 0.98rem;
-      outline: none;
-      transition: border-color 0.2s;
+    .search-sort-row {
+      display: flex;
+      gap: 0.75rem;
       margin-bottom: 1rem;
+      flex-wrap: wrap;
     }
 
-    .search-bar:focus {
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.8rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
       border-color: var(--primary);
     }
 
-    .category-pills {
+    .sort-select {
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .dept-tabs {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .cat-pill {
+    .dept-tab {
       background: #f1f5f9;
-      color: #475569;
+      color: var(--text-secondary);
       border: 1px solid transparent;
-      padding: 0.45rem 0.9rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .cat-pill:hover {
+    .dept-tab:hover {
       background: #e2e8f0;
-    }
-
-    .cat-pill.active {
-      background: var(--primary);
-      color: white;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 700;
       color: var(--text);
     }
 
-    .featured-banner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      margin-bottom: 2.25rem;
-      box-shadow: var(--shadow);
+    .dept-tab.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Department Section Block */
+    .dept-section {
+      margin-bottom: 2.75rem;
+    }
+
+    .dept-header {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
-    .featured-img {
-      width: 140px;
-      height: 140px;
-      object-fit: contain;
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 0.5rem;
-      border: 1px solid var(--border);
+    .dept-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
     }
 
-    .featured-info {
-      flex: 1;
-      min-width: 240px;
+    .dept-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
 
-    .featured-tag {
-      display: inline-block;
-      background: var(--primary-bg);
+    .dept-count {
+      background: var(--primary-soft);
       color: var(--primary-dark);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
-      margin-bottom: 0.4rem;
     }
 
-    .featured-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-
-    .featured-price {
-      font-size: 1.25rem;
-      font-weight: 800;
+    .view-dept-link {
+      background: none;
+      border: none;
       color: var(--primary-dark);
-      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .products-grid {
+    .view-dept-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Product Cards Grid */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 1.35rem;
     }
 
-    .product-card {
-      background: var(--card);
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
-    .product-card:hover {
+    .card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-lg);
+      border-color: #cbd5e1;
     }
 
-    .product-img-wrap {
+    .card-img-box {
       width: 100%;
-      height: 200px;
+      height: 205px;
       background: #ffffff;
       border-radius: 12px;
+      border: 1px solid #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       margin-bottom: 0.9rem;
-      border: 1px solid #f1f5f9;
+      cursor: pointer;
+      position: relative;
     }
 
-    .product-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
+    .card-img-box img {
+      max-width: 92%;
+      max-height: 92%;
       object-fit: contain;
+      transition: transform 0.25s;
     }
 
-    .product-cat {
-      font-size: 0.75rem;
-      font-weight: 600;
+    .card:hover .card-img-box img {
+      transform: scale(1.04);
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
       color: var(--primary);
+      letter-spacing: 0.03em;
       margin-bottom: 0.25rem;
     }
 
-    .product-title {
-      font-size: 0.98rem;
+    .card-title {
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 0.45rem;
@@ -387,48 +548,58 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      cursor: pointer;
     }
 
-    .product-meta {
+    .card-title:hover {
+      color: var(--primary-dark);
+    }
+
+    .card-rating {
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 0.5rem;
     }
 
-    .product-price {
-      font-size: 1.2rem;
+    .card-rating span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .card-price {
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 0.85rem;
     }
 
-    .card-actions {
+    .card-btns {
       display: flex;
       gap: 0.5rem;
     }
 
-    .btn-buy {
+    .buy-btn {
       flex: 1;
       background: var(--primary);
       color: white;
       text-decoration: none;
       text-align: center;
-      padding: 0.6rem 0.75rem;
+      padding: 0.62rem 0.75rem;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       transition: background 0.2s;
     }
 
-    .btn-buy:hover {
+    .buy-btn:hover {
       background: var(--primary-dark);
     }
 
-    .btn-cart {
-      background: var(--primary-bg);
+    .add-btn {
+      background: var(--primary-soft);
       color: var(--primary-dark);
       border: 1px solid #a7f3d0;
-      padding: 0.6rem 0.75rem;
+      padding: 0.62rem 0.8rem;
       border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
@@ -436,78 +607,146 @@
       transition: background 0.2s;
     }
 
-    .btn-cart:hover {
+    .add-btn:hover {
       background: #d1fae5;
     }
 
-    .info-page {
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Static Pages */
+    .page-box {
       display: none;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--shadow);
-      max-width: 820px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+      max-width: 840px;
       margin: 0 auto;
     }
 
-    .info-page h2 {
-      font-size: 1.5rem;
+    .page-box h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
       margin-bottom: 1rem;
-      color: var(--text);
     }
 
-    .info-page p, .info-page li {
-      color: #334155;
+    .page-box p, .page-box li {
+      color: var(--text-secondary);
       margin-bottom: 0.75rem;
     }
 
-    .info-page ul {
-      padding-left: 1.25rem;
+    .page-box ul {
+      padding-left: 1.3rem;
       margin-bottom: 1rem;
     }
 
-    .contact-form {
+    .contact-grid {
       display: flex;
       flex-direction: column;
       gap: 0.9rem;
       margin-top: 1rem;
     }
 
-    .contact-form input, .contact-form textarea {
-      padding: 0.8rem 1rem;
+    .contact-grid input, .contact-grid textarea {
+      padding: 0.85rem 1rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       font-family: inherit;
       font-size: 0.95rem;
     }
 
-    .cart-overlay {
+    /* Quick View Modal & Cart Drawer */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 250;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    @media (max-width: 620px) {
+      .modal-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 0.5rem;
+    }
+
+    .drawer-overlay {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.45);
-      z-index: 200;
+      z-index: 260;
       justify-content: flex-end;
     }
 
-    .cart-overlay.open {
+    .drawer-overlay.open {
       display: flex;
     }
 
-    .cart-drawer {
-      background: var(--card);
+    .drawer {
+      background: var(--surface);
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       height: 100%;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: -4px 0 20px rgba(0,0,0,0.12);
+      box-shadow: -6px 0 24px rgba(0, 0, 0, 0.12);
     }
 
-    .cart-header {
+    .drawer-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -516,7 +755,7 @@
       margin-bottom: 1rem;
     }
 
-    .cart-items {
+    .drawer-list {
       flex: 1;
       overflow-y: auto;
       display: flex;
@@ -524,7 +763,7 @@
       gap: 0.85rem;
     }
 
-    .cart-item {
+    .cart-row {
       display: flex;
       gap: 0.75rem;
       align-items: center;
@@ -532,7 +771,7 @@
       padding-bottom: 0.75rem;
     }
 
-    .cart-item img {
+    .cart-row img {
       width: 54px;
       height: 54px;
       object-fit: contain;
@@ -540,47 +779,43 @@
       border: 1px solid var(--border);
     }
 
-    .cart-item-info {
+    .cart-row-info {
       flex: 1;
     }
 
-    .cart-item-title {
-      font-size: 0.88rem;
+    .cart-row-title {
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
-    .cart-item-price {
+    .cart-row-price {
       font-size: 0.85rem;
       color: var(--primary-dark);
       font-weight: 700;
     }
 
-    .remove-btn {
+    .del-btn {
       background: #fee2e2;
       color: var(--danger);
       border: none;
       padding: 0.3rem 0.6rem;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .cart-footer {
+    .drawer-foot {
       border-top: 1px solid var(--border);
       padding-top: 1rem;
     }
 
-    .cart-total-row {
+    .total-line {
       display: flex;
       justify-content: space-between;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      margin-bottom: 0.5rem;
-    }
-
-    .cart-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      margin-bottom: 0.45rem;
     }
 
     .toast {
@@ -589,7 +824,7 @@
       right: 1.5rem;
       background: #0f172a;
       color: white;
-      padding: 0.75rem 1.2rem;
+      padding: 0.75rem 1.25rem;
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 500;
@@ -607,22 +842,22 @@
       background: #0f172a;
       color: #cbd5e1;
       text-align: center;
-      padding: 2rem 1.5rem;
+      padding: 2.25rem 1.5rem;
       margin-top: auto;
     }
 
-    .footer-brand {
+    .foot-brand {
       font-size: 1.25rem;
       font-weight: 800;
       color: white;
       margin-bottom: 0.5rem;
     }
 
-    .footer-brand span {
+    .foot-brand span {
       color: var(--primary-light);
     }
 
-    .footer-links {
+    .foot-links {
       display: flex;
       justify-content: center;
       gap: 1.25rem;
@@ -630,7 +865,7 @@
       flex-wrap: wrap;
     }
 
-    .footer-links button {
+    .foot-links button {
       background: none;
       border: none;
       color: #94a3b8;
@@ -638,11 +873,11 @@
       font-size: 0.9rem;
     }
 
-    .footer-links button:hover {
+    .foot-links button:hover {
       color: white;
     }
 
-    .footer-disclosure {
+    .foot-note {
       font-size: 0.8rem;
       color: #64748b;
       max-width: 680px;
@@ -652,111 +887,151 @@
 </head>
 <body>
 
+  <div class="top-bar">
+    <span>Amazon Associates Partner</span> — Curated Deals & Trusted Products Shipped by Amazon
+  </div>
+
   <header>
-    <div class="nav-container">
-      <a class="logo" onclick="showPage('home')">BestBuy <span>The World</span></a>
-      <nav class="nav-links">
-        <button class="nav-btn active" id="nav-home" onclick="showPage('home')" data-i18n="navHome">Home</button>
-        <button class="nav-btn" id="nav-about" onclick="showPage('about')" data-i18n="navAbout">About</button>
-        <button class="nav-btn" id="nav-contact" onclick="showPage('contact')" data-i18n="navContact">Contact</button>
-        <button class="nav-btn" id="nav-privacy" onclick="showPage('privacy')" data-i18n="navPrivacy">Privacy</button>
+    <div class="nav-wrap">
+      <a class="brand" onclick="switchView('home')">
+        <div class="brand-icon">B</div>
+        <div class="brand-name">BestBuy <span>The World</span></div>
+      </a>
+      <nav class="nav-menu">
+        <button class="nav-item active" id="nav-home" onclick="switchView('home')" data-i18n="navHome">Home</button>
+        <button class="nav-item" id="nav-about" onclick="switchView('about')" data-i18n="navAbout">About</button>
+        <button class="nav-item" id="nav-contact" onclick="switchView('contact')" data-i18n="navContact">Contact</button>
+        <button class="nav-item" id="nav-privacy" onclick="switchView('privacy')" data-i18n="navPrivacy">Privacy</button>
       </nav>
-      <div class="nav-actions">
-        <select class="lang-select" id="langSelect" onchange="changeLang(this.value)">
+      <div class="nav-tools">
+        <select class="lang-picker" id="langSelect" onchange="setLanguage(this.value)">
           <option value="en">English</option>
           <option value="km">ភាសាខ្មែរ</option>
           <option value="ko">한국어</option>
           <option value="vi">Tiếng Việt</option>
         </select>
-        <button class="cart-btn" onclick="toggleCart()">
+        <button class="cart-trigger" onclick="toggleCart()">
           <span data-i18n="cart">Cart</span>
-          <span class="cart-badge" id="cartCount">0</span>
+          <span class="cart-pill" id="cartCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <section class="hero" id="heroSection">
-    <div class="hero-inner">
-      <div class="partner-pill">Amazon Associates Partner</div>
-      <h1>Discover the Best Products from Amazon</h1>
-      <p>Clothing, shoes, cosmetics, electronics, computers, and mobile accessories in one place</p>
-      <button class="hero-cta" onclick="scrollToProducts()">View All Products</button>
+  <section class="hero" id="heroBanner">
+    <div class="hero-container">
+      <div>
+        <div class="badge-partner">Official Amazon Affiliate Storefront</div>
+        <h1>Shop Best-Selling Products Organized by Department</h1>
+        <p>Browse Men's & Women's Shoes, Fashion, Beauty, Electronics, Mobile Accessories, and Computers in one clean store.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="jumpToStore()">Browse All Departments</button>
+          <button class="btn-outline" onclick="filterDept('mens_shoes')">Men's Shoes</button>
+          <button class="btn-outline" onclick="filterDept('womens_shoes')">Women's Shoes</button>
+        </div>
+      </div>
+
+      <div class="spotlight-card" id="spotlightCard" onmouseenter="pauseSpotlight()" onmouseleave="startSpotlight()">
+        <img id="spotImg" class="spotlight-img" src="" alt="Featured Item" />
+        <div class="spotlight-meta">
+          <div class="spotlight-label">Featured Pick</div>
+          <div class="spotlight-title" id="spotTitle"></div>
+          <div class="spotlight-price" id="spotPrice"></div>
+          <div class="card-btns">
+            <a id="spotBuy" class="buy-btn" href="#" target="_blank" rel="nofollow noopener" data-i18n="buyNow">Buy on Amazon</a>
+            <button id="spotAdd" class="add-btn" data-i18n="addToCart">Add</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <main>
-    <div id="page-home">
-      <div class="controls-box" id="productsSection">
-        <input type="text" class="search-bar" id="searchInput" oninput="renderProducts()" placeholder="Search products (e.g. Shoes, Jacket, AirPods, Case, Charger, Laptop)..." />
-        <div class="category-pills" id="categoryPills"></div>
-      </div>
-
-      <div class="featured-banner" id="featuredBanner" onmouseenter="pauseSlider()" onmouseleave="startSlider()">
-        <img id="featImg" class="featured-img" src="" alt="Featured Product" />
-        <div class="featured-info">
-          <span class="featured-tag">Featured Highlight</span>
-          <div class="featured-title" id="featTitle"></div>
-          <div class="featured-price" id="featPrice"></div>
-          <div class="card-actions" style="max-width: 320px;">
-            <a id="featBuy" class="btn-buy" href="#" target="_blank" rel="nofollow noopener" data-i18n="buyNow">Buy on Amazon</a>
-            <button id="featCart" class="btn-cart" data-i18n="addToCart">Add to Cart</button>
-          </div>
+    <!-- Main Store View -->
+    <div id="view-home">
+      <div class="toolbar" id="storeAnchor">
+        <div class="search-sort-row">
+          <input type="text" class="search-input" id="searchBox" oninput="renderStore()" placeholder="Search by product name or category (e.g. Shoes, Jacket, AirPods, Laptop)..." />
+          <select class="sort-select" id="sortSelect" onchange="renderStore()">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
         </div>
+        <div class="dept-tabs" id="deptTabs"></div>
       </div>
 
-      <div class="section-header">
-        <h2 class="section-title" id="gridHeading">All Products</h2>
-        <span id="productCountLabel" style="font-size: 0.9rem; color: var(--text-muted);"></span>
-      </div>
-
-      <div class="products-grid" id="productsGrid"></div>
+      <div id="storeContent"></div>
     </div>
 
-    <div class="info-page" id="page-about">
+    <!-- About View -->
+    <div class="page-box" id="view-about">
       <h2 data-i18n="aboutTitle">About BestBuy The World</h2>
-      <p data-i18n="aboutP1">BestBuy The World is an Amazon Affiliate store organizing curated products by category for easy browsing.</p>
+      <p data-i18n="aboutP1">BestBuy The World is a curated Amazon Affiliate storefront structured by department so shoppers can easily find trusted products.</p>
       <ul>
-        <li data-i18n="aboutLi1">Men's Shoes, Women's Shoes, Men's & Women's Clothing, Sportswear, Kids' & Baby Items</li>
-        <li data-i18n="aboutLi2">Beauty & Cosmetics</li>
-        <li data-i18n="aboutLi3">Electronics, Phone Cases, Headphones, Screen Protectors & Chargers</li>
+        <li data-i18n="aboutLi1">Men's Shoes, Women's Shoes & Kids' Shoes</li>
+        <li data-i18n="aboutLi2">Men's Clothing, Women's Clothing, Sportswear, Kids' & Baby Essentials</li>
+        <li data-i18n="aboutLi3">Beauty & Skincare, Electronics, Phone Cases, Headphones, Screen Protectors & Chargers</li>
         <li data-i18n="aboutLi4">Desktop Computers & Laptops</li>
       </ul>
     </div>
 
-    <div class="info-page" id="page-contact">
+    <!-- Contact View -->
+    <div class="page-box" id="view-contact">
       <h2 data-i18n="contactTitle">Contact Us</h2>
-      <p data-i18n="contactDesc">Have questions or want to collaborate? Send us a message.</p>
-      <form class="contact-form" onsubmit="handleContact(event)">
+      <p data-i18n="contactDesc">Have questions or product suggestions? Send us a message below.</p>
+      <form class="contact-grid" onsubmit="submitContact(event)">
         <input type="text" placeholder="Your Name" required />
         <input type="email" placeholder="Your Email" required />
         <textarea rows="4" placeholder="Your Message" required></textarea>
-        <button type="submit" class="hero-cta" data-i18n="sendMsg">Send Message</button>
+        <button type="submit" class="btn-primary" data-i18n="sendMsg">Send Message</button>
       </form>
     </div>
 
-    <div class="info-page" id="page-privacy">
+    <!-- Privacy View -->
+    <div class="page-box" id="view-privacy">
       <h2 data-i18n="privacyTitle">Privacy Policy</h2>
-      <p data-i18n="privacyP1">We respect your privacy. Purchases and payments are handled directly by Amazon when you click through.</p>
+      <p data-i18n="privacyP1">We respect your privacy. All checkouts, payments, and shipping are handled securely on Amazon.</p>
       <p data-i18n="privacyP2">As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </main>
 
-  <div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this) toggleCart()">
-    <div class="cart-drawer">
+  <!-- Quick View Modal -->
+  <div class="overlay" id="quickModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modalImg" class="modal-img" src="" alt="Product Preview" />
       <div>
-        <div class="cart-header">
-          <h3 data-i18n="yourCart">Your Cart</h3>
-          <button class="nav-btn" onclick="toggleCart()">✕</button>
+        <div class="card-tag" id="modalCat"></div>
+        <h3 id="modalTitle" style="font-size: 1.15rem; margin-bottom: 0.5rem;"></h3>
+        <div class="card-rating" id="modalRating"></div>
+        <div class="card-price" id="modalPrice"></div>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1rem;">Fulfilled and shipped directly via Amazon with buyer protection.</p>
+        <div class="card-btns">
+          <a id="modalBuy" class="buy-btn" href="#" target="_blank" rel="nofollow noopener" data-i18n="buyNow">Buy on Amazon</a>
+          <button id="modalAdd" class="add-btn" data-i18n="addToCart">Add to Cart</button>
         </div>
-        <div class="cart-items" id="cartItems"></div>
       </div>
-      <div class="cart-footer">
-        <div class="cart-total-row">
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="cartDrawer" onclick="if(event.target===this) toggleCart()">
+    <div class="drawer">
+      <div>
+        <div class="drawer-head">
+          <h3 data-i18n="yourCart">Your Cart</h3>
+          <button class="nav-item" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="drawer-list" id="cartList"></div>
+      </div>
+      <div class="drawer-foot">
+        <div class="total-line">
           <span data-i18n="total">Total</span>
           <span id="cartTotal">$0.00</span>
         </div>
-        <p class="cart-note" data-i18n="cartNote">Payment and shipping are handled directly by Amazon.</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="cartNote">Payment and shipping are handled directly by Amazon.</p>
       </div>
     </div>
   </div>
@@ -764,173 +1039,211 @@
   <div class="toast" id="toast"></div>
 
   <footer>
-    <div class="footer-brand">BestBuy <span>The World</span></div>
-    <div class="footer-links">
-      <button onclick="showPage('home')" data-i18n="navHome">Home</button>
-      <button onclick="showPage('about')" data-i18n="navAbout">About</button>
-      <button onclick="showPage('contact')" data-i18n="navContact">Contact</button>
-      <button onclick="showPage('privacy')" data-i18n="navPrivacy">Privacy</button>
+    <div class="foot-brand">BestBuy <span>The World</span></div>
+    <div class="foot-links">
+      <button onclick="switchView('home')" data-i18n="navHome">Home</button>
+      <button onclick="switchView('about')" data-i18n="navAbout">About</button>
+      <button onclick="switchView('contact')" data-i18n="navContact">Contact</button>
+      <button onclick="switchView('privacy')" data-i18n="navPrivacy">Privacy</button>
     </div>
-    <p class="footer-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+    <p class="foot-note">As an Amazon Associate I earn from qualifying purchases.</p>
   </footer>
 
   <script>
     const AFFILIATE_TAG = "bestbuythewor-20";
-    const products = [];
-    let nextId = 1;
 
-    function add(cat, title, price, image, asin, rating = 4.7, reviews = 850) {
-      products.push({
-        id: nextId++,
-        cat,
-        title,
-        price,
-        rating,
-        reviews,
-        image,
-        amazonUrl: `https://www.amazon.com/dp/${asin}?tag=${AFFILIATE_TAG}`
-      });
-    }
+    // =========================================================================
+    // ផ្នែកនីមួយៗនៃហាង (STORE_DEPARTMENTS) — អាចបន្ថែម ឬកែប្រែផ្នែកនៅទីនេះ
+    // =========================================================================
+    const DEPARTMENTS = [
+      { id: "mens_shoes", name: "Men's Shoes" },
+      { id: "womens_shoes", name: "Women's Shoes" },
+      { id: "kids_shoes", name: "Kids' Shoes" },
+      { id: "mens", name: "Men's Clothing" },
+      { id: "womens", name: "Women's Clothing" },
+      { id: "sportswear", name: "Sportswear" },
+      { id: "kids", name: "Kids' Clothing" },
+      { id: "baby", name: "Baby Essentials" },
+      { id: "beauty", name: "Beauty & Cosmetics" },
+      { id: "electronics", name: "Electronics" },
+      { id: "cases", name: "Phone Cases" },
+      { id: "earbuds", name: "Headphones & Earbuds" },
+      { id: "screen", name: "Screen Protectors" },
+      { id: "chargers", name: "Chargers & Cables" },
+      { id: "desktop", name: "Desktop Computers" },
+      { id: "laptop", name: "Laptops" }
+    ];
 
-    // ផលិតផលរៀបចំតាម category ទីតាំងរៀងៗខ្លួន
-    const catalogByCategory = {
+    // =========================================================================
+    // បញ្ជីទំនិញតាមផ្នែកនីមួយៗ (STORE_INVENTORY)
+    // ទម្រង់៖ ["ឈ្មោះទំនិញ", តម្លៃ, "Link រូបភាព .jpg", "ASIN ១០ ខ្ទង់"],
+    // =========================================================================
+    const STORE_INVENTORY = {
+      // 1. ផ្នែកស្បែកជើងបុរស (Men's Shoes)
       mens_shoes: [
-        ["Men's Shoes (71fmhx7zG6L)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fmhx7zG6L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
-        ["Men's Shoes (71WcpFEDoiL)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WcpFEDoiL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Men's Casual & Athletic Shoes (71fmhx7zG6L)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fmhx7zG6L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
+        ["Men's Everyday Comfort Sneakers (71WcpFEDoiL)", 49.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WcpFEDoiL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 2. ផ្នែកស្បែកជើងស្ត្រី (Women's Shoes)
       womens_shoes: [
-        ["Women's Shoes (61IqXvu0fxL)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61IqXvu0fxL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
+        ["Women's Stylish Comfort Shoes (61IqXvu0fxL)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61IqXvu0fxL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 3. ផ្នែកស្បែកជើងកូនក្មេង (Kids' Shoes) — បញ្ចូលទំនិញស្បែកជើងកូនក្មេងនៅទីនេះ
+      kids_shoes: [
+      ],
+
+      // 4. ផ្នែកសម្លៀកបំពាក់បុរស (Men's Clothing)
       mens: [
-        ["LOROME Winter Beanie Hat Scarf Gloves, Warm Fleece Knit Winter Hats Touch Screen Gloves Neck Scarf Set", 25.99, "https://m.media-amazon.com/images/I/51+wDW-jK-L.jpg", "B0CC2JKVVF"],
+        ["LOROME Winter Beanie Hat Scarf Gloves, Warm Fleece Knit Set", 25.99, "https://m.media-amazon.com/images/I/51+wDW-jK-L.jpg", "B0CC2JKVVF"],
         ["Men's Casual Fashion Outfit #2", 29.99, "https://m.media-amazon.com/images/I/816MjmH6DtL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Men's Casual Jacket / Outfit #1", 34.99, "https://m.media-amazon.com/images/I/91mW4zddp+L._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Men's Style Item (81UgvCrI7yL)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81UgvCrI7yL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Men's Featured Product #1 (612GIILWb1L)", 29.99, "https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/612GIILWb1L._AC_UL232_SR232,232_.jpg", "B0CC2JKVVF"],
         ["Men's Featured Product #2 (81041YMN2HL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81041YMN2HL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 5. ផ្នែកសម្លៀកបំពាក់ស្ត្រី (Women's Clothing)
       womens: [
         ["Women's Style Item (51mz0APHduL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51mz0APHduL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Women's Featured Product #1 (81zCzavhSUL)", 24.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zCzavhSUL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Women's Featured Product #2 (61LiHcg1bGL)", 27.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61LiHcg1bGL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 6. ផ្នែកសម្លៀកបំពាក់កីឡា (Sportswear)
       sportswear: [
         ["Athletic Sportswear Set #1", 27.99, "https://m.media-amazon.com/images/I/81s44F18aTL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Sportswear Item (81nNVvgTnPL)", 27.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nNVvgTnPL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Sportswear Featured Product #1 (71--FERQ2bL)", 26.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71--FERQ2bL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Sportswear Featured Product #2 (51tMtPTiX1L)", 28.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51tMtPTiX1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 7. ផ្នែកសម្លៀកបំពាក់កូនក្មេង (Kids' Clothing)
       kids: [
         ["Kids Comfortable Clothing Set #1", 22.50, "https://m.media-amazon.com/images/I/711Nt2d9XCL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Kids Clothing Featured Product #1 (81gl3N0xAbL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81gl3N0xAbL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Kids Clothing Featured Product #2 (61cyiNYcSfL)", 23.50, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61cyiNYcSfL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 8. ផ្នែកសម្ភារៈទារក (Baby Essentials)
       baby: [
-        ["Baby Essentials & Care Set", 24.99, "https://placehold.co/300x300/ecfdf5/047857?text=Baby+Items", "B0CC2JKVVF"],
         ["Baby & Toddler Product #1 (61GVPNdv1SL)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61GVPNdv1SL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Baby & Toddler Product #2 (618T7LEJpqL)", 18.99, "https://images-na.ssl-images-amazon.com/images/I/618T7LEJpqL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 9. ផ្នែកគ្រឿងសម្អាង (Beauty & Cosmetics)
       beauty: [
         ["e.l.f. SKIN Holy Hydration! Hydrated Ever After Skincare Mini Kit", 20.00, "https://m.media-amazon.com/images/I/71QKQ9mwV7L._AC_SL1500_.jpg", "B08T7DSZYD"],
         ["Beauty & Cosmetics Product #1 (71bw0qx30KL)", 19.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71bw0qx30KL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Beauty & Cosmetics Product #2 (61DqoweoS3L)", 22.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DqoweoS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 10. ផ្នែកអេឡិចត្រូនិច (Electronics)
       electronics: [
         ["Electronic Item (71fA9aoResL)", 34.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fA9aoResL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Electronics Product #1 (61xz12nP5EL)", 39.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xz12nP5EL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Electronics Product #2 (71shnQFmS3L)", 44.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71shnQFmS3L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 11. ផ្នែកសំបកទូរស័ព្ទ (Phone Cases)
       cases: [
         ["Phone Case Item (71h8asat+uL)", 15.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71h8asat+uL._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Phone Case Product #1 (61DhqqfY-ML)", 14.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61DhqqfY-ML._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Phone Case Product #2 (71U0HiF5X+L)", 16.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71U0HiF5X+L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 12. ផ្នែកកាស (Headphones & Earbuds)
       earbuds: [
         ["Apple AirPods Pro (2nd Generation)", 199.00, "https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SL1500_.jpg", "B0D1XD1ZV3"],
         ["Headphones / Earbuds Product #1 (619PCHntAJL)", 32.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/619PCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Headphones / Earbuds Product #2 (71rDU7bLN1L)", 29.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71rDU7bLN1L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 13. ផ្នែកស្រ្គីនការពារ (Screen Protectors)
       screen: [
-        ["Tempered Glass Screen Protector 3-Pack (All Models)", 9.99, "https://placehold.co/300x300/ecfdf5/047857?text=Screen+Protector", "B0CC2JKVVF"],
         ["Screen Protector Product #1 (61ODCHntAJL)", 10.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ODCHntAJL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Screen Protector Product #2 (61K3rM5v51L)", 11.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61K3rM5v51L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 14. ផ្នែកឆ្នាំងសាក (Chargers & Cables)
       chargers: [
         ["Charger Item (71HMVXTvt1L)", 19.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71HMVXTvt1L._AC_UF480,600_SR480,600_.jpg", "B0CC2JKVVF"],
         ["Charger Product #1 (71Q98dE384L)", 18.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Q98dE384L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Charger Product #2 (71P86B4+uRL)", 21.99, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71P86B4+uRL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 15. ផ្នែកកុំព្យូទ័រលើតុ (Desktop Computers)
       desktop: [
-        ["High Performance Desktop PC & Monitor Setup", 549.00, "https://placehold.co/300x300/ecfdf5/047857?text=Desktop+PC", "B0CC2JKVVF"],
         ["Desktop Computer Product #1 (61o+q6yH32L)", 549.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61o+q6yH32L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Desktop Computer Product #2 (51ZSKLHQ9CL)", 579.00, "https://images-na.ssl-images-amazon.com/images/I/51ZSKLHQ9CL._AC_UL165_SR165,165_.jpg", "B0CC2JKVVF"]
       ],
+
+      // 16. ផ្នែកកុំព្យូទ័រយួរដៃ (Laptops)
       laptop: [
-        ["Slim & Fast Laptop Computer for Work & Study", 499.00, "https://placehold.co/300x300/ecfdf5/047857?text=Laptop", "B0CC2JKVVF"],
         ["Laptop Product #1 (61bJpqBpecL)", 459.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61bJpqBpecL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Laptop Product #2 (711-KaPgihL)", 529.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711-KaPgihL._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"],
         ["Laptop Product #3 (71WQKMOIn0L)", 599.00, "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WQKMOIn0L._AC_UF480,480_SR480,480_.jpg", "B0CC2JKVVF"]
       ]
     };
 
-    Object.entries(catalogByCategory).forEach(([catKey, items]) => {
-      items.forEach(item => add(catKey, item[0], item[1], item[2], item[3]));
+    const products = [];
+    let nextId = 1;
+    DEPARTMENTS.forEach(dept => {
+      const list = STORE_INVENTORY[dept.id] || [];
+      list.forEach(item => {
+        products.push({
+          id: nextId++,
+          deptId: dept.id,
+          deptName: dept.name,
+          title: item[0],
+          price: Number(item[1]),
+          image: item[2],
+          asin: item[3],
+          rating: 4.8,
+          reviews: 920,
+          amazonUrl: `https://www.amazon.com/dp/${item[3]}?tag=${AFFILIATE_TAG}`
+        });
+      });
     });
 
-    const categories = [
-      { id: "all", label: "All" },
-      { id: "mens_shoes", label: "Men's Shoes" },
-      { id: "womens_shoes", label: "Women's Shoes" },
-      { id: "mens", label: "Men's Clothing" },
-      { id: "womens", label: "Women's Clothing" },
-      { id: "sportswear", label: "Sportswear" },
-      { id: "kids", label: "Kids' Clothing" },
-      { id: "baby", label: "Baby Items" },
-      { id: "beauty", label: "Beauty & Cosmetics" },
-      { id: "electronics", label: "Electronics" },
-      { id: "cases", label: "Phone Cases" },
-      { id: "earbuds", label: "Headphones" },
-      { id: "screen", label: "Screen Protectors" },
-      { id: "chargers", label: "Chargers" },
-      { id: "desktop", label: "Desktop Computers" },
-      { id: "laptop", label: "Laptops" }
-    ];
-
-    let selectedCat = "all";
+    let activeDept = "all";
     let cart = [];
-    let currentLang = "en";
-    let sliderIndex = 0;
-    let sliderTimer = null;
+    let lang = "en";
+    let spotIdx = 0;
+    let spotTimer = null;
 
-    const translations = {
+    const i18n = {
       en: {
         navHome: "Home", navAbout: "About", navContact: "Contact", navPrivacy: "Privacy",
-        cart: "Cart", yourCart: "Your Cart", emptyCart: "Your cart is empty. Add some products!",
+        cart: "Cart", yourCart: "Your Cart", emptyCart: "Your cart is currently empty.",
         total: "Total", cartNote: "Payment and shipping are handled directly by Amazon.",
         buyNow: "Buy on Amazon", addToCart: "Add to Cart", remove: "Remove",
+        viewDept: "View Department →", allDepts: "All Departments",
         added: "Added to cart!", sent: "Message sent!",
         aboutTitle: "About BestBuy The World",
-        aboutP1: "BestBuy The World is an Amazon Affiliate store organizing curated products by category for easy browsing.",
-        aboutLi1: "Men's Shoes, Women's Shoes, Men's & Women's Clothing, Sportswear, Kids' & Baby Items",
-        aboutLi2: "Beauty & Cosmetics",
-        aboutLi3: "Electronics, Phone Cases, Headphones, Screen Protectors & Chargers",
+        aboutP1: "BestBuy The World is a curated Amazon Affiliate storefront structured by department so shoppers can easily find trusted products.",
+        aboutLi1: "Men's Shoes, Women's Shoes & Kids' Shoes",
+        aboutLi2: "Men's Clothing, Women's Clothing, Sportswear, Kids' & Baby Essentials",
+        aboutLi3: "Beauty & Skincare, Electronics, Phone Cases, Headphones, Screen Protectors & Chargers",
         aboutLi4: "Desktop Computers & Laptops",
-        contactTitle: "Contact Us", contactDesc: "Have questions or want to collaborate? Send us a message.",
+        contactTitle: "Contact Us", contactDesc: "Have questions or product suggestions? Send us a message below.",
         sendMsg: "Send Message", privacyTitle: "Privacy Policy",
-        privacyP1: "We respect your privacy. Purchases and payments are handled directly by Amazon when you click through.",
+        privacyP1: "We respect your privacy. All checkouts, payments, and shipping are handled securely on Amazon.",
         privacyP2: "As an Amazon Associate I earn from qualifying purchases."
       },
       km: {
         navHome: "ទំព័រដើម", navAbout: "អំពីយើង", navContact: "ទំនាក់ទំនង", navPrivacy: "ឯកជនភាព",
-        cart: "រទេះ", yourCart: "រទេះទំនិញរបស់អ្នក", emptyCart: "រទេះនៅទទេ។ សូមបន្ថែមផលិតផលខ្លះ!",
+        cart: "រទេះ", yourCart: "រទេះទំនិញរបស់អ្នក", emptyCart: "រទេះទំនិញនៅទទេ។",
         total: "សរុប", cartNote: "ការទូទាត់ និងការដឹកជញ្ជូននឹងត្រូវបានធ្វើឡើងដោយផ្ទាល់តាមរយៈ Amazon។",
-        buyNow: "ទិញឥឡូវនេះ", addToCart: "បន្ថែមចូលរទេះ", remove: "លុប",
+        buyNow: "ទិញលើ Amazon", addToCart: "ដាក់ចូលរទេះ", remove: "លុប",
+        viewDept: "មើលផ្នែកនេះទាំងអស់ →", allDepts: "ផ្នែកទាំងអស់",
         added: "បានបន្ថែមចូលរទេះ!", sent: "សារបានផ្ញើរួចរាល់!",
         aboutTitle: "អំពី BestBuy The World",
-        aboutP1: "BestBuy The World គឺជាគេហទំព័រ Amazon Affiliate ដែលប្រមូលផ្តុំផលិតផលល្អៗពី Amazon តាមប្រភេទមុខទំនិញនីមួយៗ។",
-        aboutLi1: "ស្បែកជើងបុរស ស្បែកជើងស្ត្រី ខោអាវបុរស-ស្ត្រី កីឡា កូនក្មេង និងសម្ភារៈទារក",
-        aboutLi2: "គ្រឿងសម្អាង និងថែរក្សាសម្រស់",
-        aboutLi3: "អេឡិចត្រូនិច សំបកទូរស័ព្ទ កាស ស្រ្គីនការពារ និងឆ្នាំងសាក",
+        aboutP1: "BestBuy The World គឺជាហាងអនឡាញ Amazon Affiliate ដែលរៀបចំទំនិញតាមផ្នែកនីមួយៗយ៉ាងមានរបៀប។",
+        aboutLi1: "ស្បែកជើងបុរស ស្បែកជើងស្ត្រី និងស្បែកជើងកូនក្មេង",
+        aboutLi2: "សម្លៀកបំពាក់បុរស-ស្ត្រី កីឡា កូនក្មេង និងសម្ភារៈទារក",
+        aboutLi3: "គ្រឿងសម្អាង អេឡិចត្រូនិច សំបកទូរស័ព្ទ កាស ស្រ្គីនការពារ និងឆ្នាំងសាក",
         aboutLi4: "កុំព្យូទ័រលើតុ និងកុំព្យូទ័រយួរដៃ",
         contactTitle: "ទំនាក់ទំនងយើង", contactDesc: "មានសំណួរ ឬចង់សហការ? សូមផ្ញើសារមកយើង។",
         sendMsg: "ផ្ញើសារ", privacyTitle: "គោលការណ៍ឯកជនភាព",
@@ -939,41 +1252,273 @@
       },
       ko: {
         navHome: "홈", navAbout: "소개", navContact: "문의", navPrivacy: "개인정보",
-        cart: "장바구니", yourCart: "장바구니", emptyCart: "장바구니가 비어 있습니다!",
+        cart: "장바구니", yourCart: "장바구니", emptyCart: "장바구니가 비어 있습니다.",
         total: "합계", cartNote: "결제 및 배송은 아마존에서 직접 처리됩니다.",
-        buyNow: "지금 구매", addToCart: "장바구니 담기", remove: "삭제",
-        added: "장바구니에 추가되었습니다!", sent: "메시지가 전송되었습니다!",
+        buyNow: "아마존 구매", addToCart: "담기", remove: "삭제",
+        viewDept: "전체 보기 →", allDepts: "전체 카테고리",
+        added: "장바구니에 담았습니다!", sent: "메시지가 전송되었습니다!",
         aboutTitle: "BestBuy The World 소개",
-        aboutP1: "BestBuy The World는 카테고리별로 엄선된 아마존 상품을 쉽게 둘러볼 수 있는 제휴 스토어입니다.",
-        aboutLi1: "남성화, 여성화, 남녀 의류, 스포츠, 아동 및 유아용품",
-        aboutLi2: "뷰티 및 화장품",
-        aboutLi3: "전자제품, 휴대폰 케이스, 이어폰, 보호필름, 충전기",
+        aboutP1: "BestBuy The World는 카테고리별로 엄선된 아마존 상품을 쉽게 찾을 수 있는 스토어입니다.",
+        aboutLi1: "남성화, 여성화, 아동화",
+        aboutLi2: "남녀 의류, 스포츠웨어, 아동복 및 유아용품",
+        aboutLi3: "뷰티, 전자제품, 케이스, 이어폰, 보호필름, 충전기",
         aboutLi4: "데스크톱 및 노트북",
-        contactTitle: "문의하기", contactDesc: "궁금한 점이나 협업 문의가 있으면 메시지를 보내주세요.",
+        contactTitle: "문의하기", contactDesc: "궁금한 점이나 제안이 있으시면 메시지를 보내주세요.",
         sendMsg: "메시지 보내기", privacyTitle: "개인정보 처리방침",
-        privacyP1: "저희는 귀하의 개인정보를 존중합니다. 구매 및 결제는 아마존에서 처리됩니다.",
+        privacyP1: "저희는 개인정보를 존중합니다. 결제와 배송은 아마존에서 안전하게 처리됩니다.",
         privacyP2: "As an Amazon Associate I earn from qualifying purchases."
       },
       vi: {
         navHome: "Trang chủ", navAbout: "Giới thiệu", navContact: "Liên hệ", navPrivacy: "Bảo mật",
-        cart: "Giỏ hàng", yourCart: "Giỏ hàng của bạn", emptyCart: "Giỏ hàng trống!",
+        cart: "Giỏ hàng", yourCart: "Giỏ hàng của bạn", emptyCart: "Giỏ hàng đang trống.",
         total: "Tổng cộng", cartNote: "Thanh toán và vận chuyển được Amazon xử lý trực tiếp.",
-        buyNow: "Mua ngay", addToCart: "Thêm vào giỏ", remove: "Xóa",
-        added: "Đã thêm vào giỏ hàng!", sent: "Tin nhắn đã được gửi!",
+        buyNow: "Mua trên Amazon", addToCart: "Thêm vào giỏ", remove: "Xóa",
+        viewDept: "Xem danh mục →", allDepts: "Tất cả danh mục",
+        added: "Đã thêm vào giỏ!", sent: "Tin nhắn đã được gửi!",
         aboutTitle: "Về BestBuy The World",
-        aboutP1: "BestBuy The World là cửa hàng Amazon Affiliate phân loại sản phẩm rõ ràng theo từng danh mục.",
-        aboutLi1: "Giày nam, giày nữ, thời trang nam nữ, thể thao, trẻ em & đồ dùng em bé",
-        aboutLi2: "Mỹ phẩm & làm đẹp",
-        aboutLi3: "Điện tử, ốp lưng, tai nghe, kính cường lực, sạc",
+        aboutP1: "BestBuy The World là cửa hàng Amazon Affiliate phân loại sản phẩm khoa học theo từng danh mục.",
+        aboutLi1: "Giày nam, giày nữ & giày trẻ em",
+        aboutLi2: "Thời trang nam nữ, đồ thể thao, trẻ em & đồ dùng em bé",
+        aboutLi3: "Mỹ phẩm, điện tử, ốp lưng, tai nghe, kính cường lực & sạc",
         aboutLi4: "Máy tính để bàn & laptop",
-        contactTitle: "Liên hệ", contactDesc: "Bạn có câu hỏi hoặc muốn hợp tác? Hãy gửi tin nhắn cho chúng tôi.",
+        contactTitle: "Liên hệ", contactDesc: "Bạn có câu hỏi hoặc gợi ý sản phẩm? Hãy gửi tin nhắn cho chúng tôi.",
         sendMsg: "Gửi tin nhắn", privacyTitle: "Chính sách bảo mật",
-        privacyP1: "Chúng tôi tôn trọng quyền riêng tư của bạn. Giao dịch mua hàng được thực hiện trực tiếp tại Amazon.",
+        privacyP1: "Chúng tôi tôn trọng quyền riêng tư của bạn. Thanh toán và giao hàng được thực hiện trực tiếp tại Amazon.",
         privacyP2: "As an Amazon Associate I earn from qualifying purchases."
       }
     };
 
-    function renderCategories() {
-      const container = document.getElementById("categoryPills");
-      container.innerHTML = categories.map(c => `
-        <button class="cat-pill ${selectedCat === c.id ? "active" : ""}" onclick="selectCategory('${c.id}')
+    function renderDeptTabs() {
+      const t = i18n[lang];
+      const tabs = [{ id: "all", name: t.allDepts }, ...DEPARTMENTS];
+      document.getElementById("deptTabs").innerHTML = tabs.map(d => `
+        <button class="dept-tab ${activeDept === d.id ? "active" : ""}" onclick="filterDept('${d.id}')">${d.name}</button>
+      `).join("");
+    }
+
+    function filterDept(deptId) {
+      activeDept = deptId;
+      renderDeptTabs();
+      renderStore();
+    }
+
+    function sortList(list) {
+      const mode = document.getElementById("sortSelect").value;
+      const copy = [...list];
+      if (mode === "price-asc") copy.sort((a, b) => a.price - b.price);
+      else if (mode === "price-desc") copy.sort((a, b) => b.price - a.price);
+      else if (mode === "rating-desc") copy.sort((a, b) => b.rating - a.rating);
+      return copy;
+    }
+
+    function buildCardHTML(p) {
+      const t = i18n[lang];
+      return `
+        <article class="card">
+          <div>
+            <div class="card-img-box" onclick="openModal(${p.id})">
+              <img src="${p.image}" alt="${p.title}" loading="lazy" />
+            </div>
+            <div class="card-tag">${p.deptName}</div>
+            <h3 class="card-title" onclick="openModal(${p.id})" title="${p.title}">${p.title}</h3>
+            <div class="card-rating"><span>★★★★★</span> ${p.rating} (${p.reviews})</div>
+          </div>
+          <div>
+            <div class="card-price">$${p.price.toFixed(2)}</div>
+            <div class="card-btns">
+              <a class="buy-btn" href="${p.amazonUrl}" target="_blank" rel="nofollow noopener">${t.buyNow}</a>
+              <button class="add-btn" onclick="addToCart(${p.id})">${t.addToCart}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderStore() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const container = document.getElementById("storeContent");
+      const t = i18n[lang];
+
+      // ប្រសិនបើកំពុង Search ឬជ្រើសរើសផ្នែកណាមួយជាក់លាក់
+      if (q || activeDept !== "all") {
+        let filtered = products.filter(p => {
+          const matchDept = activeDept === "all" || p.deptId === activeDept;
+          const matchText = !q || p.title.toLowerCase().includes(q) || p.deptName.toLowerCase().includes(q);
+          return matchDept && matchText;
+        });
+        filtered = sortList(filtered);
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty-state">No products found in this section yet.</div>`;
+          return;
+        }
+
+        const deptObj = DEPARTMENTS.find(d => d.id === activeDept);
+        const heading = q ? `Search Results (${filtered.length})` : (deptObj ? deptObj.name : t.allDepts);
+        container.innerHTML = `
+          <section class="dept-section">
+            <div class="dept-header">
+              <div class="dept-title-group">
+                <h2 class="dept-title">${heading}</h2>
+                <span class="dept-count">${filtered.length} items</span>
+              </div>
+            </div>
+            <div class="grid">${filtered.map(buildCardHTML).join("")}</div>
+          </section>
+        `;
+        return;
+      }
+
+      // ទំព័រដើម៖ បង្ហាញបែងចែកតាមផ្នែកនីមួយៗដាច់ដោយឡែកពីគ្នា
+      const sectionsHTML = DEPARTMENTS.map(dept => {
+        const deptItems = sortList(products.filter(p => p.deptId === dept.id));
+        if (!deptItems.length) return "";
+        return `
+          <section class="dept-section" id="sec-${dept.id}">
+            <div class="dept-header">
+              <div class="dept-title-group">
+                <h2 class="dept-title">${dept.name}</h2>
+                <span class="dept-count">${deptItems.length} items</span>
+              </div>
+              <button class="view-dept-link" onclick="filterDept('${dept.id}')">${t.viewDept}</button>
+            </div>
+            <div class="grid">${deptItems.map(buildCardHTML).join("")}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = sectionsHTML || `<div class="empty-state">No products available.</div>`;
+    }
+
+    function updateSpotlight() {
+      if (!products.length) return;
+      const p = products[spotIdx % products.length];
+      document.getElementById("spotImg").src = p.image;
+      document.getElementById("spotTitle").textContent = p.title;
+      document.getElementById("spotPrice").textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById("spotBuy").href = p.amazonUrl;
+      document.getElementById("spotAdd").onclick = () => addToCart(p.id);
+    }
+
+    function startSpotlight() {
+      pauseSpotlight();
+      spotTimer = setInterval(() => {
+        spotIdx = (spotIdx + 1) % products.length;
+        updateSpotlight();
+      }, 4000);
+    }
+
+    function pauseSpotlight() {
+      if (spotTimer) clearInterval(spotTimer);
+    }
+
+    function openModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("modalImg").src = p.image;
+      document.getElementById("modalCat").textContent = p.deptName;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalRating").innerHTML = `<span>★★★★★</span> ${p.rating} (${p.reviews} reviews)`;
+      document.getElementById("modalPrice").textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById("modalBuy").href = p.amazonUrl;
+      document.getElementById("modalAdd").onclick = () => {
+        addToCart(p.id);
+        closeModal();
+      };
+      document.getElementById("quickModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("quickModal").classList.remove("open");
+    }
+
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      cart.push(p);
+      renderCart();
+      showToast(i18n[lang].added);
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const t = i18n[lang];
+      document.getElementById("cartCount").textContent = cart.length;
+      const list = document.getElementById("cartList");
+      if (!cart.length) {
+        list.innerHTML = `<p style="color: var(--text-muted);">${t.emptyCart}</p>`;
+        document.getElementById("cartTotal").textContent = "$0.00";
+        return;
+      }
+      let total = 0;
+      list.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-row">
+            <img src="${item.image}" alt="${item.title}" />
+            <div class="cart-row-info">
+              <div class="cart-row-title">${item.title}</div>
+              <div class="cart-row-price">$${item.price.toFixed(2)}</div>
+            </div>
+            <button class="del-btn" onclick="removeCartItem(${idx})">${t.remove}</button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotal").textContent = `$${total.toFixed(2)}`;
+    }
+
+    function toggleCart() {
+      document.getElementById("cartDrawer").classList.toggle("open");
+    }
+
+    function switchView(view) {
+      ["home", "about", "contact", "privacy"].forEach(v => {
+        document.getElementById(`view-${v}`).style.display = v === view ? "block" : "none";
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn) navBtn.classList.toggle("active", v === view);
+      });
+      document.getElementById("heroBanner").style.display = view === "home" ? "block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToStore() {
+      document.getElementById("storeAnchor").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setLanguage(newLang) {
+      lang = newLang;
+      const t = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      renderDeptTabs();
+      renderStore();
+      renderCart();
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast(i18n[lang].sent);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    renderDeptTabs();
+    renderStore();
+    updateSpotlight();
+    startSpotlight();
+    renderCart();
+  </script>
+</body>
+</html>
